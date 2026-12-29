@@ -1,0 +1,20 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Runs every 5 days at 04:15 UTC to prevent Supabase free-tier 7-day auto-pause
+    - cron: '15 4 */5 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase Edge Function
+        run: |
+          RESP=$(curl -sS -w "\n%{http_code}" --max-time 25 \
+            "https://aeufydoiladriaqoexog.supabase.co/functions/v1/auth-gateway")
+          CODE=$(echo "$RESP" | tail -n1)
+          BODY=$(echo "$RESP" | sed '$d')
+          echo "HTTP $CODE: $BODY"
+          test "$CODE" -eq 200
