@@ -1,0 +1,938 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Contractor Estimator</title>
+<meta name="description" content="Measurement, summary and billing tool for POP, gypsum false ceiling and interior contractors. Enter feet-inch measurements room by room, get a pivot summary and a rate-based bill, and preview A4 sheets for PDF.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+<style>
+:root{--bg:#eef2f8;--cd:#fff;--tx:#14213d;--mu:#66738a;--bd:#d3dbe8;--ac:#1d4ed8;--in:#f3f7ff;--hd:#e4ecfb;--ok:#15803d;--wa:#b45309;--er:#b91c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1522;--cd:#162033;--tx:#e6ecf7;--mu:#93a0b8;--bd:#2a3753;--ac:#6c9cff;--in:#1b2a45;--hd:#1f2e4c;--ok:#4ade80;--wa:#fbbf24;--er:#f87171}}
+:root[data-theme=dark]{--bg:#0e1522;--cd:#162033;--tx:#e6ecf7;--mu:#93a0b8;--bd:#2a3753;--ac:#6c9cff;--in:#1b2a45;--hd:#1f2e4c;--ok:#4ade80;--wa:#fbbf24;--er:#f87171}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{display:flex;min-height:100vh}#side{width:236px;flex:none;background:var(--cd);border-right:1px solid var(--bd);padding:14px 10px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow-y:auto}
+#side .brand{display:flex;align-items:center;justify-content:space-between;margin:0 4px 4px}#side h1{font-size:16px;margin:0}
+#psearch{font-size:12px;padding:6px 8px;margin-bottom:2px}
+.plist{display:flex;flex-direction:column;gap:5px;flex:1;min-height:0;overflow-y:auto}
+main{flex:1;min-width:0;padding:16px}
+.pj{all:unset;cursor:pointer;padding:8px 10px;border-radius:6px;border:1px solid var(--bd);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px;justify-content:space-between}
+.pj .pn{overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}.pj .bg{font-size:10px;padding:1px 5px;border-radius:99px;background:var(--hd);color:var(--mu);flex:none}
+.pj.on{background:var(--ac);color:#fff;border-color:var(--ac)}.pj.on .bg{background:#ffffff30;color:#fff}.pj.add{border-style:dashed;color:var(--mu);justify-content:center}
+.pj:disabled{opacity:.45;cursor:not-allowed}
+.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mu)}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--in);border:1px solid var(--bd);border-radius:5px;padding:7px 8px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:-1px}
+input:disabled,select:disabled,textarea:disabled{opacity:.75;cursor:not-allowed}
+#tabs{display:flex;gap:4px;border-bottom:1px solid var(--bd);margin-bottom:12px;flex-wrap:wrap;align-items:center}
+#tabs button{all:unset;cursor:pointer;padding:9px 14px;border-bottom:3px solid transparent;color:var(--mu);font-size:14px}
+#tabs button.on{color:var(--ac);border-color:var(--ac);font-weight:600}#tabs .sp{flex:1}
+#tabs .b{all:revert;cursor:pointer;background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;margin:0 0 4px 4px}
+button.b{cursor:pointer;background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:7px 12px;font:inherit;margin:8px 6px 0 0}
+button.b.pr{background:var(--ac);color:#fff;border-color:var(--ac)}
+button.b.dn{color:var(--er);border-color:var(--er)}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+.ibtn{all:unset;cursor:pointer;padding:5px 8px;border:1px solid var(--bd);border-radius:6px;font-size:12px;background:var(--cd);color:var(--tx);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.ibtn:hover{border-color:var(--ac)}
+.tw{overflow-x:auto;background:var(--cd);border:1px solid var(--bd);border-radius:8px;-webkit-overflow-scrolling:touch}
+table.tb{border-collapse:collapse;width:100%;min-width:560px}.tb th{background:var(--hd);text-align:left;padding:8px;font-weight:600;white-space:nowrap}
+.tb td{border-top:1px solid var(--bd);padding:0}.tb td.t,.tb td.r,.tb td.c,.tb td.ar{padding:7px 8px}
+.tb td input{border:0;border-bottom:1px solid var(--bd);border-radius:0;background:var(--in)}.tb td input:focus{background:var(--cd)}
+.mtab td:nth-child(1){width:15%}.mtab td:nth-child(2){width:30%}.mtab td:nth-child(3){width:25%}.mtab td:nth-child(4){width:9%}
+.r,.ar{text-align:right}.c{text-align:center}.tb td.ar{font-variant-numeric:tabular-nums;width:12%}.er{color:#d33;font-weight:700}
+td.tot{background:var(--hd);font-weight:700}tr.gt td{background:var(--hd);font-weight:700;padding:8px}
+.mt{font-size:12px;color:var(--mu);padding:0 8px!important;white-space:nowrap;width:14%}.mt select{padding:4px;font-size:12px}
+td.rb{width:62px;white-space:nowrap}td.rb button{all:unset;cursor:pointer;color:var(--mu);padding:6px;opacity:.55}td.rb button:hover{opacity:1}
+tr.bl td input{background:transparent}.hint{color:var(--mu);font-size:12px;margin:8px 2px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+h3{margin:14px 0 6px;font-size:15px}.fl th{background:var(--ac);color:#fff;padding:8px}.fr{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.fr .sp{flex:1}.fr label{color:#fff}.fr input{width:140px}.gh td{background:var(--hd);font-weight:700;padding:7px 8px}.gs td{font-weight:600;padding:6px 8px;text-align:right}.sheet .gh td,.sheet .gs td{background:#eee;color:#111}input.sm{width:70px;text-align:right;display:inline-block}
+#sheets{display:none;overflow-x:auto}body[data-view=pv] #sheets,body[data-view=st] #sheets{display:block}
+.sheet{background:#fff;color:#111;width:210mm;min-height:296mm;margin:12px auto;padding:12mm 14mm;font:12px/1.4 Arial,Helvetica,sans-serif;box-shadow:0 1px 8px #0003;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet .mob{text-align:right;font-size:11px}.sheet .cn{font-size:30px;color:#b3262e;text-align:center;margin:4px 0;letter-spacing:.5px}
+.sheet .tag,.sheet .desc,.sheet .ad{text-align:center;color:#2b3a8c;font-size:11px}.sheet .tag{font-weight:700}.sheet .ad{color:#222;font-size:10.5px}
+.sheet .to{display:flex;justify-content:space-between;margin:18px 0 70px}.sheet .sub{text-align:center;text-decoration:underline;margin-bottom:12px}
+.sheet table{border-collapse:collapse;width:100%}.sheet td,.sheet th{border:1px solid #ccc;padding:5px 7px;break-inside:avoid}
+.sheet th{background:#d9d9d9;font-size:13px}.sheet tr.g td{background:#d9d9d9;font-weight:700}.sheet td.sh{background:#d9d9d9}
+.sheet .note{margin:34px 0 8px;font-size:13px}.sheet .sg{display:flex;justify-content:space-between;margin-top:6px;font-size:13px}.sheet .sg div{text-align:center;font-size:11px}
+.sheet h4{text-align:center;margin:0 0 10px;font-size:15px}.sheet td.dt{background:#eee;font-weight:700;text-align:center}
+.sumtb{margin-bottom:14px}.sumtb th{white-space:normal;min-width:84px;vertical-align:bottom}.sheet .gt td{background:#d9d9d9;color:#111}.sheet .gs td:nth-child(2){white-space:nowrap}
+#kp{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--cd);border-top:1px solid var(--bd);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}#kp.on{display:block}#kp .kg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#kp button{font:600 20px system-ui,sans-serif;padding:12px 0;border:1px solid var(--bd);border-radius:8px;background:var(--in);color:var(--tx);touch-action:manipulation}#kp .kt{display:flex;justify-content:space-between;margin-bottom:6px}#kp .kt button{font-size:13px;padding:6px 12px}body.kpo #app{padding-bottom:calc(var(--kph,340px) + 24px)}
+/* Top bar & cloud status */
+#cl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mu);background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;margin-bottom:12px}
+#cl .sp{flex:1;min-width:6px}
+.dot{width:8px;height:8px;border-radius:99px;display:inline-block;background:var(--mu);flex:none}
+.dot.ok{background:var(--ok)}.dot.wa{background:var(--wa)}.dot.er{background:var(--er)}
+.pill{padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;background:var(--hd);color:var(--tx);white-space:nowrap}
+.pill.adm{background:#dbeafe;color:#1e40af}:root[data-theme=dark] .pill.adm{background:#1e3a8a;color:#bfdbfe}
+/* Cards in Setup */
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+.card h3{margin-top:0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.vis-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 10px}
+/* Mobile drawer */
+#mobbar{display:none;align-items:center;gap:8px;padding:8px 12px;background:var(--cd);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:25}
+#mobbar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+#ovl{display:none;position:fixed;inset:0;background:#0006;z-index:30}
+#ovl.on{display:block}
+/* Auth & Modal overlays */
+.modal-bg{position:fixed;inset:0;background:#0e1522b8;backdrop-filter:blur(4px);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modal-bg.hide{display:none}
+.auth-card{background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:22px;width:100%;max-width:420px;box-shadow:0 16px 48px #0004}
+.auth-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.auth-head img{width:38px;height:38px;border-radius:9px}
+.auth-head h2{margin:0;font-size:19px}.auth-head p{margin:1px 0 0;font-size:12px;color:var(--mu)}
+.atabs{display:flex;gap:4px;background:var(--in);padding:4px;border-radius:8px;margin-bottom:14px;border:1px solid var(--bd)}
+.atabs button{all:unset;cursor:pointer;flex:1;text-align:center;padding:7px 8px;border-radius:6px;font-size:13px;font-weight:600;color:var(--mu)}
+.atabs button.on{background:var(--cd);color:var(--ac);box-shadow:0 1px 3px #0002}
+.af{display:flex;flex-direction:column;gap:10px}
+.aerr{background:#fee2e2;color:#991b1b;border:1px solid #fecaca;border-radius:6px;padding:8px 10px;font-size:12px}
+:root[data-theme=dark] .aerr{background:#450a0a;color:#fecaca;border-color:#7f1d1d}
+.aok{background:#dcfce7;color:#166534;border:1px solid #bbf7d0;border-radius:6px;padding:8px 10px;font-size:12px}
+:root[data-theme=dark] .aok{background:#052e16;color:#bbf7d0;border-color:#166534}
+.pin-box{font-size:28px;font-weight:800;letter-spacing:6px;text-align:center;background:var(--in);border:2px dashed var(--ac);border-radius:10px;padding:12px;margin:10px 0;color:var(--ac);font-variant-numeric:tabular-nums}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--cd);padding:9px 14px;border-radius:8px;font-size:13px;z-index:200;box-shadow:0 4px 16px #0004;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:8px}
+.mitem{background:var(--in);border:1px solid var(--bd);border-radius:6px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+@page{size:A4;margin:0}
+@media print{html,body{background:#fff}body>*:not(#sheets){display:none!important}#sheets{display:block!important}.sheet{margin:0;box-shadow:none}.sheet+.sheet{break-before:page}}
+@media(max-width:800px){
+  #mobbar{display:flex}
+  #app{flex-direction:column}
+  #side{position:fixed;top:0;left:0;bottom:0;z-index:40;width:270px;max-width:85vw;transform:translateX(-100%);transition:transform .2s ease;box-shadow:0 8px 32px #0004}
+  #side.open{transform:translateX(0)}
+  main{padding:12px}
+  button.b,.ibtn{min-height:38px}
+  input,select{min-height:38px}
+  .tb td input{min-height:36px}
+}
+</style></head><body>
+
+<div id="mobbar">
+  <button class="ibtn" id="menuBtn" aria-label="Open projects menu">☰ Projects</button>
+  <b id="mobTitle">Contractor Estimator</b>
+  <button class="ibtn" id="mobTheme" aria-label="Toggle theme">◐</button>
+</div>
+<div id="ovl"></div>
+
+<div id="app">
+  <div id="side"></div>
+  <main>
+    <div id="cl"></div>
+    <div id="hd"></div>
+    <div id="tabs"></div>
+    <div id="body"></div>
+  </main>
+</div>
+<div id="sheets"></div>
+
+<!-- Auth Modal -->
+<div id="authBg" class="modal-bg hide" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="auth-head">
+      <img src="./icon.svg" alt="">
+      <div>
+        <h2 id="authTitle">Contractor Estimator</h2>
+        <p id="authSub">Cloud sync &amp; private team access</p>
+      </div>
+    </div>
+    <div id="authTabs" class="atabs"></div>
+    <div id="authMsg"></div>
+    <div id="authForm"></div>
+    <div style="text-align:center;margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mu)">
+      <button type="button" class="ibtn" id="authLocalBtn">Use offline (local only)</button>
+      <button type="button" class="ibtn" id="authThemeBtn">◐ Theme</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Secret PIN / Credentials Modal -->
+<div id="pinBg" class="modal-bg hide" role="dialog" aria-modal="true">
+  <div class="auth-card">
+    <div id="pinBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script>
+// ---- Supabase config (publishable key only — strictly protected by Postgres RLS)
+const SB_URL = 'https://aeufydoiladriaqoexog.supabase.co';
+const SB_KEY = 'sb_publishable_kIk4ba1N9lLrdsuXEoIo5A_ZhlmP6el';
+const FN_URL = SB_URL + '/functions/v1/auth-gateway';
+
+// ---- core helpers (original engine kept intact)
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),uid=()=>Math.random().toString(36).slice(2,9);
+const f2=n=>(+n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),fm=n=>String(Math.round((+n||0)*100)/100),dmy=d=>d?d.split('-').reverse().join('/'):'';
+const R=(room,part,dim,rep='')=>({id:uid(),room,part,dim,rep:String(rep)});
+const SETUP={co:{name:'JAGDISH PRASAD GUPTA',tag:'SPECIALIST IN:',desc:'DECORATORS & CONTRACTORS OF PLASTER OF PARIS & GYPSUM FALSE CEILING WORKS',addr:'Barkat Ali Dargah Rd, Opp. Sagar Hotel, Anand Wadi, Grd Flr., 13-2-2, Gali No.1, Wadala (E), Mumbai-400 037.',mob:'9821227208',sign:'Proprietor',sub:'Estimate for P.O.P. Work with Materials and Labour',note:'Extra charge will be charged to shift materials from Ground Floor to any other floors'},
+master:[['wall','POP'],['beam patta','POP'],['patta','POP'],['taliya','POP'],['dhar','POP'],['khacha','POP'],['jhari','POP'],['groove','Groove'],['ceiling','Ceiling'],['cove light','Ceiling'],['tancha','Tancha'],['flooring','Flooring'],['pvc','PVC Ceiling']],
+rates:[['POP',55],['Ceiling',125],['Groove',35],['Tancha',15],['Flooring',26],['PVC Ceiling',0]]};
+const blanks=n=>Array.from({length:n},()=>R('','',''));
+const newSec=(flat='',floor='',rows=blanks(12))=>({id:uid(),flat,floor,rows});
+const newP=()=>({id:uid(),name:'New project',date:new Date().toISOString().slice(0,10),client:'',address:'',mode:'flat',discount:0,ov:{},rates:{},extras:[],secs:[newSec()],is_private:false});
+function seed(){const p=newP();Object.assign(p,{name:'Kandivali 1301',date:'2025-12-17',client:'Kandivali',address:'Kandivali',discount:5,extras:[{id:uid(),label:'Material Shifting Charge',qty:'',rate:'',amt:2500}],
+secs:[newSec('1301','',[R('Hall','left right wall',`27'4" × 9'0"`,2),R('','door less',`3'0" × 7'0"`,-1),R('','door less',`5'3" × 7'0"`,-1),R('','less',`3'2" × 7'0"`,-1),R('','khacha wall',`6'11" × 9'0"`),R('','khacha patta',`1'5" × 7'0"`,2),R('','window beam patta',`2'0" × 11'0"`),R('','taliya',`11'0" × 0'0"`),R('','passage beam patta',`2'0" × 4'0"`,3),R('','dhar patta',`7'0" × 0'0"`,7),R('','beam taliya',`4'0" × 1'0"`),R('','beam taliya',`3'5" × 0'0"`,2),R('','jhari board repairing',`50'`),
+R('','',''),R('','',''),R('','Groove','24+20+10+7+7'),R('','',''),R('','',''),R('','plane ceiling',`21'1" × 11'0"`),R('','cove light vertical patta',`11'1" × 0'0"`,3),R('','main door front ceiling',`6'2" × 4'1"`),R('','cove light vertical patta',`5'0" × 0'0"`,3),R('','',''),R('','',''),
+R('Kitchen','front wall patta',`2'4" × 10'0"`,2),R('','left right wall',`7'5" × 2'4"`,2),R('','taliya',`10'0" × 1'0"`),R('','jhari board repairing',`10'`),R('','',''),R('','',''),R('','','')])]});return p}
+
+const toast=msg=>{const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),2600)};
+const copyText=async(txt,label='Copied!')=>{try{await navigator.clipboard.writeText(txt);toast(label)}catch{prompt('Copy this:',txt)}};
+
+// ---- theme toggle
+const TKEY='ce_theme';
+const applyTheme=t=>{if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;localStorage.setItem(TKEY,t)}else{delete document.documentElement.dataset.theme;localStorage.removeItem(TKEY)}};
+const savedTheme=localStorage.getItem(TKEY);if(savedTheme)applyTheme(savedTheme);
+const toggleTheme=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');applyTheme(cur==='dark'?'light':'dark');toast('Theme: '+(cur==='dark'?'Light':'Dark'))};
+
+// ---- state load
+const KEY='cpq_v1',DIRTY_KEY='ce_dirty_v1';
+let S,C,searchQ='';
+let dirtyIds=new Set();try{dirtyIds=new Set(JSON.parse(localStorage.getItem(DIRTY_KEY)||'[]'))}catch{}
+const saveDirty=()=>{try{localStorage.setItem(DIRTY_KEY,JSON.stringify([...dirtyIds]))}catch{}};
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+function normalizeSetup(st){
+  if(!st||!st.co)st=JSON.parse(JSON.stringify(SETUP));
+  if(!st.master)st.master=SETUP.master.map(x=>[...x]);
+  if(!st.tables){const id=uid();st.tables=[{id,name:'Default rates',rates:(st.rates||SETUP.rates).map(x=>[...x])}];st.defTable=id}
+  st.sel=st.sel||st.defTable||st.tables[0].id;
+  st.rdate=st.rdate||new Date().toISOString().slice(0,10);
+  if(!st.tables.some(t=>t.q25)){
+    const n={id:uid(),q25:1,name:'Quotation 20-02-2025',rates:[['Gypsum Ceiling Normal Frame',97,'SFT/RFT'],['POP Ceiling',120,'SFT/RFT'],['Gypsum Partition 75mm',125,'SFT/RFT'],['Hylex Board Ceiling 8mm',150,'SFT/RFT'],['Oman White P.O.P',50,'SFT/RFT'],['Wall Scrapping Tancha',15,'RFT'],['Gyproc Xpert',55,'SFT/RFT'],['Truck light Gala',175,'RFT'],['Ceiling Plaster',70,'SFT/RFT'],['Dhar Molding',50,'SFT/RFT'],['AC Grill Gala Cutting',50,'SFT/RFT'],['Skirting Groove',35,'RFT'],['Ceiling Groove',50,'RFT'],['Floor P.O.P 8mm',26,'SFT/RFT'],['Floor Ceiling',28,'SFT/RFT'],['P.L Gala Cutting',150,'NO'],['Gyproc Gypsera Ceiling Section Gypsum Sheet',155,'SFT/RFT'],['Column Arch',0,'Extra Charge'],['Round Ceiling',0,'Double Charge']]};
+    st.tables.push(n);st.sel=n.id;
+  }
+  if(!st.nn){st.nn=1;const fx=r=>{if(!+r[1]&&r[3]){r[2]=r[3];r[3]=''}};st.tables.forEach(t=>t.rates.forEach(fx))}
+  return st;
+}
+if(!S||!S.projects||!S.projects.length||!S.setup){S={projects:[seed()],tab:'m',setup:JSON.parse(JSON.stringify(SETUP)),pr:{b:1,s:1,m:1}}}
+S.setup=normalizeSetup(S.setup);
+S.pr=S.pr||{b:1,s:1,m:1};
+S.tab=S.tab||'m';
+S.projects.forEach(p=>{if(!p.secs){p.secs=[newSec(p.flat||'','',p.rows||blanks(12))];p.mode='flat'}if(!p.snap)p.snap=snapOf(S.setup.defTable);if(typeof p.is_private!=='boolean')p.is_private=false});
+S.cur=S.cur||S.projects[0].id;
+
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=(opts={})=>{saveLocal();if(!opts.localOnly&&window.cloudPush)cloudPush(opts)};
+const P=()=>S.projects.find(p=>p.id===S.cur)||S.projects[0];
+function snapOf(tid){const t=S.setup.tables.find(t=>t.id===tid)||S.setup.tables[0];return{tid:t.id,name:t.name,rates:t.rates.map(x=>[...x])}}
+const snap=()=>{const p=P();return p.snap||(p.snap=snapOf(S.setup.defTable))},tab=()=>S.setup.tables.find(t=>t.id===S.setup.sel)||S.setup.tables[0],rateOf=m=>(snap().rates.find(x=>x[0]===m)||[])[1]||0;
+
+// ---- parser: feet-inch -> decimal feet (original logic)
+const pfi=s=>{s=s.trim();if(!s)return NaN;const m=s.match(/^(\d+(?:\.\d+)?)\s*(?:'|ft)\s*(?:(\d+(?:\.\d+)?)\s*(?:"|in)?)?$/i);if(m)return +m[1]+(m[2]?+m[2]/12:0);const w=s.match(/^(\d+)\s+(\d+(?:\.\d+)?)$/);if(w)return +w[1]+ +w[2]/12;return /^\d+(\.\d+)?$/.test(s)?+s:NaN};
+function parseDim(d){d=d.replace(/[’‘′]/g,"'").replace(/[“”″]/g,'"').replace(/''/g,'"');const ps=d.split(/\s*[x×*]\s*/i);
+ if(ps.length>1){const v=ps.map(pfi);if(v.some(isNaN))return NaN;return v.map(x=>x<=1?1:x).reduce((a,b)=>a*b,1)}
+ if(d.includes('+')){const v=d.split('+').map(pfi);return v.some(isNaN)?NaN:v.reduce((a,b)=>a+b,0)}return pfi(d)}
+function tidy(d){d=d.replace(/[’‘′]/g,"'").replace(/[“”″]/g,'"').replace(/''/g,'"').trim();const ps=d.split(/\s*[x×*]\s*/i);if(ps.length<2){const q=d.match(/^(\d+)\s+(\d+)\s+(\d+)\s+(\d+)$/);return q?q[1]+"'"+q[2]+'"'+' × '+q[3]+"'"+q[4]+'"':d}
+ return ps.map(s=>{s=s.trim();let m=s.match(/^(\d+)\s+(\d+(?:\.\d+)?)$/);if(m)return m[1]+"'"+m[2]+'"';if(/^\d+'\d+(\.\d+)?$/.test(s))return s+'"';if(/^\d+(\.\d+)?$/.test(s))return s+"'0\"";if(/^\d+'$/.test(s))return s+'0"';return s}).join(' × ')}
+const areaOf=r=>{if(!(r.dim||'').trim())return 0;const rp=String(r.rep).trim()===''?1:Number(r.rep);return parseDim(r.dim)*rp};
+function detect(part){const t=(part||'').toLowerCase();let best=null,L=0;for(const[k,m]of S.setup.master){const q=(k||'').toLowerCase().trim();if(q&&t.includes(q)&&q.length>L){best=m;L=q.length}}return best}
+
+// ---- engine: room grouping, material sets (blank row ends a set), pivot
+function compute1(p,rows,mats,tot){const out=[],rooms=[],pv={};let room='',set=[];
+ const flush=idx=>{if(!set.length)return;let mat=p.ov[set[0].r.id];if(!mat)for(const s of set){const m=detect(s.r.part);if(m){mat=m;break}}mat=mat||'Unassigned';let t=0;
+  set.forEach(s=>{out[s.i].mat=mat;t+=out[s.i].area;const rm=pv[s.room];rm[mat]=(rm[mat]||0)+out[s.i].area});tot[mat]=(tot[mat]||0)+t;if(!mats.includes(mat))mats.push(mat);
+  if(idx!=null)Object.assign(out[idx],{setTot:t,setMat:mat,setKey:set[0].r.id});set=[]};
+ rows.forEach((r,i)=>{const blank=!(r.room+r.part+r.dim+r.rep).trim(),o={area:0,blank,hasDim:!!(r.dim||'').trim()};out.push(o);
+  if(blank){flush(i);return}if((r.room||'').trim()){flush(null);room=r.room.trim()}
+  const rn=room||'(No room)';if(!pv[rn]){pv[rn]={};rooms.push(rn)}const a=areaOf(r);o.err=isNaN(a);o.area=o.err?0:a;set.push({i,r,room:rn})});flush(null);return{out,rooms,pv}}
+const compute=p=>{const mats=[],tot={},secs=p.secs.map(s=>({s,...compute1(p,s.rows,mats,tot)}));return{secs,mats,tot}},calc=()=>{C=compute(P())};
+function bill(){const p=P(),L=C.mats.map(m=>{const r=p.rates[m]??rateOf(m);return{n:m,m,q:C.tot[m],r,a:C.tot[m]*r}});
+ const X=p.extras.map(x=>{const q=+x.qty,r=+x.rate;return{...x,a:(q&&r)?q*r:(+x.amt||0)}});const sub=L.reduce((s,l)=>s+l.a,0)+X.reduce((s,x)=>s+x.a,0),dp=+p.discount||0,ds=sub*dp/100;return{L,X,sub,dp,ds,gt:sub-ds}}
+const secName=(p,s)=>{const a=s.flat?'Flat '+s.flat:'',b=s.floor?'Floor '+s.floor:'';return(p.mode==='floor'?b:p.mode==='both'?[a,b].filter(Boolean).join(', '):a)||'-'};
+const secInputs=(p,s,k)=>{const i=(f,l)=>`<label>${l}<input data-sf="${f}" data-sk="${k}" value="${esc(s[f])}"></label>`;return(p.mode!=='floor'?i('flat','Flat no.'):'')+(p.mode!=='flat'?i('floor','Floor no.'):'')};
+const tnick=m=>{const t=S.setup.tables.find(t=>t.id===snap().tid),x=t&&t.rates.find(r=>r[0]===m);return(x&&x[3]&&String(x[3]).trim())||m},disp=m=>(((P().nn||{})[m])||'').trim()||tnick(m),nick=(m,v)=>{const p=P();(p.nn=p.nn||{})[m]=v};
+const matOpts=()=>[...new Set([...S.setup.master.map(x=>x[1]),...snap().rates.map(x=>x[0])])].filter(Boolean);
+
+// ---- Cloud & RBAC state
+const CL={
+  sb:null, on:false, localMode:false, ready:false,
+  uid:'', name:'', email:'', admin:false,
+  syncState:'local', // local | syncing | synced | offline | error
+  names:{}, members:[], pinInfo:null,
+  last:{}, setupStr:'', setupSeen:false, timer:null, setupTimer:null, ch:null
+};
+const isEd=p=>!CL.on||CL.admin||(p&&p.owner===CL.uid);
+const roleRO=()=>CL.on&&(S.tab==='st'?!CL.admin:!isEd(P()));
+const blankP=p=>p.name==='New project'&&!p.client&&!p.address&&p.secs.every(s=>s.rows.every(r=>!(r.room+r.part+r.dim+r.rep).trim()));
+
+// ---- Mobile drawer helpers
+const closeDrawer=()=>{$('#side').classList.remove('open');$('#ovl').classList.remove('on')};
+const openDrawer=()=>{$('#side').classList.add('open');$('#ovl').classList.add('on')};
+$('#menuBtn').onclick=openDrawer;$('#ovl').onclick=closeDrawer;$('#mobTheme').onclick=toggleTheme;$('#authThemeBtn').onclick=toggleTheme;
+
+// ---- views
+function renderCloudBar(){
+  const dotCls=CL.syncState==='synced'?'ok':(CL.syncState==='syncing'||CL.syncState==='offline'?'wa':(CL.syncState==='error'?'er':''));
+  const statusTxt=CL.syncState==='synced'?'Synced live':CL.syncState==='syncing'?'Saving…':CL.syncState==='offline'?'Offline (saved locally)':CL.syncState==='error'?'Sync error — retrying':'Local mode';
+  const rolePill=CL.on?(CL.admin?'<span class="pill adm">Admin</span>':'<span class="pill">Member</span>'):'<span class="pill">Offline</span>';
+  const ro=roleRO();
+  const roTxt=CL.on&&ro?(S.tab==='st'?' · Setup is Admin-only':' · View only'):'';
+  $('#cl').innerHTML=`<span class="dot ${dotCls}"></span><span><b>${statusTxt}</b>${CL.on&&CL.name?' · '+esc(CL.name):''}${roTxt}</span>${rolePill}<span class="sp"></span>`+
+    (CL.on&&CL.admin?`<button type="button" class="ibtn" data-act="pinmodal">🔑 Team PIN</button>`:'')+
+    `<button type="button" class="ibtn" data-act="theme" title="Light / Dark theme">◐</button>`+
+    (CL.on?`<button type="button" class="ibtn" data-act="logout">Sign out</button>`:`<button type="button" class="ibtn" data-act="openauth">Cloud sign in</button>`);
+}
+
+function side(){
+  const p=P();
+  const q=searchQ.trim().toLowerCase();
+  const list=S.projects.map((x,i)=>({x,i})).filter(({x})=>!q||[x.name,x.client,x.address,CL.names[x.owner]].some(v=>String(v||'').toLowerCase().includes(q)));
+  $('#side').innerHTML=
+    `<div class="brand"><h1>Estimator</h1><button type="button" class="ibtn" data-act="closedrawer" style="display:${innerWidth<=800?'inline-flex':'none'}">✕</button></div>`+
+    `<input id="psearch" type="search" placeholder="Search projects…" value="${esc(searchQ)}">`+
+    `<div class="plist">`+
+    (list.length?list.map(({x,i})=>{
+      const ownLbl=CL.on&&x.owner&&x.owner!==CL.uid&&CL.names[x.owner]?CL.names[x.owner]:'';
+      const badge=x.is_private?'🔒':(CL.on&&!isEd(x)?'👁':'');
+      return `<button class="pj ${x.id===p.id&&S.tab!=='st'?'on':''}" data-pj="${esc(x.id)}" title="${esc(x.name)}${ownLbl?' — '+esc(ownLbl):''}${x.is_private?' (Private — Admin only)':''}"><span class="pn">P${i+1}: ${esc(x.name)}</span>${badge?`<span class="bg">${badge}</span>`:''}</button>`;
+    }).join(''):`<div class="hint" style="padding:4px">No matching projects.</div>`)+
+    `</div>`+
+    `<button class="pj add" data-act="newp">＋ New project</button>`+
+    `<button class="pj ${S.tab==='st'?'on':''}" data-tab="st">Setup: rates &amp; master</button>`;
+  const mb=$('#mobTitle');if(mb)mb.textContent=S.tab==='st'?'Setup: rates & master':(p.name||'Contractor Estimator');
+}
+
+function hd(){
+  const p=P();
+  if(S.tab==='st'){$('#hd').innerHTML='';return}
+  const visToggle=CL.on&&CL.admin?
+    `<div class="vis-row"><span class="hint" style="margin:0">Visibility:</span>`+
+    `<button type="button" class="ibtn" data-act="togglevis">${p.is_private?'🔒 Private (Only Admin sees this)':'🌐 Shared (View-only for Team PIN users)'}</button>`+
+    (p.owner&&p.owner!==CL.uid&&CL.names[p.owner]?`<span class="hint" style="margin:0">Created by: <b>${esc(CL.names[p.owner])}</b></span>`:'')+
+    `</div>`:
+    (CL.on&&p.owner&&p.owner!==CL.uid?`<div class="vis-row"><span class="pill">👁 View only · Created by ${esc(CL.names[p.owner]||'Admin / Team')}</span></div>`:'');
+  $('#hd').innerHTML=`<div class="hg">${[['name','Project name'],['client','Client name'],['address','Site address']].map(([k,l])=>`<label>${l}<input data-p="${k}" value="${esc(p[k])}"></label>`).join('')}<label>Date<input type="date" data-p="date" value="${esc(p.date)}"></label><label>Tables by<select data-p="mode">${[['flat','Flat no.'],['floor','Floor no.'],['both','Flat + floor']].map(([v,l])=>`<option value="${v}" ${p.mode===v?'selected':''}>${l}</option>`).join('')}</select></label><label>Rate table<select data-p="tid">${S.setup.tables.map(t=>`<option value="${esc(t.id)}" ${snap().tid===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select></label></div>${visToggle}`;
+}
+
+function tabs(){
+  $('#tabs').innerHTML=S.tab==='st'?'':[['m','Measurement'],['s','Summary'],['f','Final bill'],['pv','A4 preview']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')+'<span class="sp"></span><button class="b" data-act="delp" style="margin:0">Delete project</button>';
+}
+
+const rowM=(r,i)=>`<tr data-i="${i}"><td><input data-f="room" list="dr" value="${esc(r.room)}"></td><td><input data-f="part" list="dp" value="${esc(r.part)}"></td><td><input data-f="dim" placeholder="27'4&quot; × 9'0&quot;" value="${esc(r.dim)}"></td><td><input data-f="rep" class="c" inputmode="decimal" value="${esc(r.rep)}"></td><td class="ar"></td><td class="mt"></td><td class="rb"><button data-del="${i}" title="Delete row">✕</button><button data-ins="${i}" title="Insert row below">＋</button></td></tr>`;
+function bodyM(){const p=P();p.secs.forEach(s=>{while(s.rows.length<3||s.rows.slice(-3).some(r=>(r.room+r.part+r.dim+r.rep).trim()))s.rows.push(R('','',''))});calc();
+ const parts=[...new Set([...S.projects.flatMap(q=>q.secs.flatMap(s=>s.rows.map(r=>r.part))),...S.setup.master.map(x=>x[0])])].filter(Boolean);
+ $('#body').innerHTML=p.secs.map((s,k)=>`<div class="tw" ${k?'style="margin-top:14px"':''}><table class="tb mtab" data-s="${k}"><thead><tr class="fl"><th colspan="7"><div class="fr">${secInputs(p,s,k)}<span class="sp"></span>${p.secs.length>1?`<button class="b" data-delsec="${k}" style="margin:0">Remove table</button>`:''}</div></th></tr><tr><th>Room</th><th>Particular</th><th>Measurement</th><th>Repeat</th><th class="r">Final Ft</th><th>Material</th><th></th></tr></thead><tbody>${s.rows.map(rowM).join('')}</tbody></table></div><button class="b" data-act="rows" data-sk="${k}">＋ 10 rows</button>`).join('')+
+ `<div><button class="b" data-act="addsec">＋ Add ${p.mode==='floor'?'floor':p.mode==='both'?'flat / floor':'flat'} table</button><button class="b" data-act="csvm">⬇ Export CSV</button></div><p class="hint">Each table is one flat or floor, with its own rooms. Fill Room only where a new room starts. Leave one blank row to end a material set; its total appears on that row and the material is detected from the Particular master (change it from the dropdown if needed). Quick entry: Enter goes Particular → Measurement → Repeat → next row; Ctrl+Enter jumps to the next Room cell; Shift+Enter goes up; new rows add themselves. Type 27 4 x 9 0 (or 27'4x9'0) and it formats itself. Any side of 1'0" or less (0'0" to 1'0") counts as 1 ft (running ft). Negative Repeat deducts. You can paste rows from Excel.</p>
+ <datalist id="dr">${[...new Set(C.secs.flatMap(x=>x.rooms))].map(r=>`<option value="${esc(r)}">`).join('')}</datalist><datalist id="dp">${parts.map(r=>`<option value="${esc(r)}">`).join('')}</datalist>`;updM()}
+
+function updM(){const p=P();C.secs.forEach((sc,k)=>{const tb=tbl(k);if(!tb)return;const rows=tb.rows;sc.out.forEach((o,i)=>{const tr=rows[i];if(!tr)return;const ar=tr.cells[4],mc=tr.cells[5];
+ if(o.setTot!=null){ar.textContent=fm(o.setTot);ar.className='ar tot';const sig=o.setKey+o.setMat+(p.ov[o.setKey]||'');if(mc.dataset.s!==sig){mc.dataset.s=sig;mc.innerHTML=`<select data-k="${o.setKey}"><option value="">Auto: ${esc(o.setMat)}</option>${matOpts().map(m=>`<option ${p.ov[o.setKey]===m?'selected':''}>${esc(m)}</option>`).join('')}</select>`}}
+ else{ar.className='ar'+(o.err?' er':'');ar.textContent=o.err?'check':(o.hasDim?fm(o.area):'');mc.dataset.s='';mc.textContent=o.blank?'':(o.mat||'')}})})}
+
+const sumOne=(mats,p,secs,tot,multi)=>{let n=0;return`<table class="tb sumtb"><thead><tr><th>Sr No</th><th>Room</th>${mats.map(m=>`<th class="r">${esc(disp(m))}</th>`).join('')}</tr></thead><tbody>${secs.map(sc=>(multi?`<tr class="gh"><td colspan="${mats.length+2}">${esc(secName(p,sc.s))}</td></tr>`:'')+sc.rooms.map(r=>`<tr><td class="c">${++n}</td><td class="t">${esc(r)}</td>${mats.map(m=>`<td class="r">${sc.pv[r][m]?f2(sc.pv[r][m]):'-'}</td>`).join('')}</tr>`).join('')+(multi?`<tr class="gs"><td></td><td>Sub-total</td>${mats.map(m=>`<td class="r">${f2(sc.rooms.reduce((a,r)=>a+(sc.pv[r][m]||0),0))}</td>`).join('')}</tr>`:'')).join('')}<tr class="gt"><td></td><td>Total</td>${mats.map(m=>`<td class="r">${f2(tot[m])}</td>`).join('')}</tr></tbody></table>`};
+const sumT=()=>{const p=P(),{secs,mats,tot}=C,multi=secs.length>1,o=[];for(let i=0;i<mats.length;i+=6)o.push(sumOne(mats.slice(i,i+6),p,secs,tot,multi));return o.join('')};
+const bodyS=()=>{$('#body').innerHTML=C.mats.length?`<div class="tw">${sumT()}</div><div class="bar"><button class="b" data-act="gotoPv">Open A4 preview</button></div>`:'<p class="hint">Add measurements first.</p>'};
+
+function bodyF(){const p=P(),b=bill();let n=0;$('#body').innerHTML=`<div class="tw"><table class="tb"><thead><tr><th>Sr</th><th>Particular</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th></th></tr></thead><tbody>
+${b.L.map(l=>`<tr><td class="c">${++n}</td><td><input data-nn="${esc(l.m)}" value="${esc((p.nn||{})[l.m]||'')}" placeholder="${esc(tnick(l.m))}"></td><td class="r">${f2(l.q)}</td><td><input class="r" data-m="${esc(l.m)}" inputmode="decimal" value="${p.rates[l.m]??rateOf(l.m)}"></td><td class="r" data-a="${esc(l.m)}"></td><td></td></tr>`).join('')}
+${b.X.map(x=>`<tr><td class="c">${++n}</td><td><input data-x="label" data-id="${x.id}" placeholder="Extra charge / item" value="${esc(x.label)}"></td><td><input class="r" data-x="qty" data-id="${x.id}" value="${esc(x.qty)}"></td><td><input class="r" data-x="rate" data-id="${x.id}" value="${esc(x.rate)}"></td><td><input class="r" data-x="amt" data-id="${x.id}" data-ax="${x.id}" value="${esc(x.amt)}"></td><td class="rb"><button data-delx="${x.id}">✕</button></td></tr>`).join('')}
+<tr class="gt"><td></td><td>Total</td><td></td><td></td><td class="r" id="bsub"></td><td></td></tr>
+<tr><td></td><td class="r t" colspan="3">Discount % <input class="sm" data-dc inputmode="decimal" value="${p.discount}"></td><td class="r" id="bdsc"></td><td></td></tr>
+<tr class="gt"><td></td><td colspan="3">Grand total (₹)</td><td class="r" id="bgt"></td><td></td></tr></tbody></table></div>
+<div class="bar"><button class="b" data-act="addx">＋ Add extra line</button><button class="b" data-act="reapply">Reload from table</button><button class="b" data-act="savetab">Save as new rate table</button><button class="b" data-act="csvb">⬇ Export CSV</button><button class="b" data-act="wabill">💬 Share on WhatsApp</button></div>
+<p class="hint">Rate table: <b>${esc(snap().name)}</b>. This project keeps its own saved copy of these rates, so later changes in Setup never alter it. Choose another table from the header, or reload the latest values of this one. Extra lines: give a Qty and Rate, or just a fixed Amount.</p>`;updF()}
+
+function updF(){const b=bill();document.querySelectorAll('[data-a]').forEach(e=>{const l=b.L.find(l=>l.m===e.dataset.a);if(l)e.textContent=f2(l.a)});
+ b.X.forEach(x=>{const i=document.querySelector(`[data-ax="${x.id}"]`);if(!i)return;if(+x.qty&&+x.rate){i.value=fm(x.a);i.readOnly=true}else if(i.readOnly){i.readOnly=false;i.value=x.amt||''}});
+ $('#bsub').textContent=f2(b.sub);$('#bdsc').textContent=b.dp?'− '+f2(b.ds):'';$('#bgt').textContent=f2(b.gt)}
+
+const bodyPv=()=>{$('#body').innerHTML=`<div class="bar" style="margin:0 0 8px"><button class="b pr" data-act="print" style="margin:0">🖨 Print / Save as PDF</button></div><p class="hint">Choose what goes into the PDF, then click <b>Print / Save as PDF</b> (select A4 portrait, Margins: None, turn on Background graphics).</p>`+[['b','Bill'],['s','Summary'],['m','Measurement sheet']].map(([k,l])=>`<label style="flex-direction:row;gap:6px;margin:4px 0;color:var(--tx)"><input type="checkbox" style="width:auto;min-height:auto" data-pr="${k}" ${S.pr[k]?'checked':''}>${l}</label>`).join('')};
+
+function bodySt(){
+  const c=S.setup.co,L={name:'Business name',tag:'Tagline',desc:'Services line',addr:'Address',mob:'Mobile',sign:'Signatory title',sub:'Bill subject',note:'Bill note'};
+  const teamHtml=CL.on&&CL.admin?`<div class="card"><h3>Team access &amp; Secret PIN</h3><p class="hint" style="margin-top:0">Share the app link and Secret PIN with your team. Anyone joining with the PIN gets <b>view-only</b> access to shared past/ongoing projects, and can create &amp; edit their own. <b>Private</b> projects remain strictly hidden from them. (Only a secure bcrypt hash of the PIN is stored in the database.)</p><div class="bar"><button type="button" class="b pr" data-act="pinmodal" style="margin:0">🔑 Manage / Rotate Secret PIN</button><button type="button" class="b" data-act="copyinvite" style="margin:0">📋 Copy App Link</button></div><h4 style="margin:12px 0 4px;font-size:13px">Team Members (${CL.members.length})</h4><div class="mgrid">${CL.members.map(m=>`<div class="mitem"><span><b>${esc(m.display_name)}</b></span><span class="pill ${m.role==='admin'?'adm':''}">${m.role==='admin'?'Admin':'Member'}</span></div>`).join('')}</div></div>`:'';
+  const backupHtml=`<div class="card"><h3>Backup &amp; Restore</h3><p class="hint" style="margin-top:0">Download a complete JSON backup of all your visible projects and setup anytime (great for saving an extra copy to Google Drive or your phone).</p><div class="bar"><button type="button" class="b" data-act="exportjson" style="margin:0">⬇ Export Backup (JSON)</button>${!CL.on||CL.admin?`<button type="button" class="b" data-act="importjson" style="margin:0">⬆ Import / Merge Backup</button><input type="file" id="impFile" accept=".json,application/json" style="display:none">`:''}</div></div>`;
+  $('#body').innerHTML=teamHtml+backupHtml+
+  `<div class="card"><h3>Business details (printed on the bill)</h3><div class="hg">${Object.entries(L).map(([k,l])=>`<label>${l}<input data-co="${k}" value="${esc(c[k])}"></label>`).join('')}</div></div><div class="two">
+  <div class="card"><h3>Particular master</h3><p class="hint">A particular containing the keyword gets that material. The longest keyword wins.</p><div class="tw"><table class="tb" style="min-width:0"><thead><tr><th>Keyword</th><th>Material</th><th></th></tr></thead><tbody>${S.setup.master.map((m,i)=>`<tr><td><input data-mk="${i}" data-c="0" value="${esc(m[0])}"></td><td><input data-mk="${i}" data-c="1" value="${esc(m[1])}"></td><td class="rb"><button data-delmk="${i}">✕</button></td></tr>`).join('')}</tbody></table></div><button class="b" data-act="addmk">＋ Keyword</button></div>
+  <div class="card"><h3>Material rate tables</h3><p class="hint">A project copies a table when it uses it, so editing a table never changes old projects. The default table is used for new projects.</p><label>Table<select data-sel="1">${S.setup.tables.map(t=>`<option value="${t.id}" ${t.id===tab().id?'selected':''}>${esc(t.name)}${t.id===S.setup.defTable?' (default)':''}</option>`).join('')}</select></label><label>Rename<input data-tn="1" value="${esc(tab().name)}"></label><div class="bar"><button class="b" data-act="newtab" style="margin:0">＋ New (copy)</button><button class="b" data-act="deftab" style="margin:0">Use as default</button><button class="b" data-act="deltab" style="margin:0">Delete table</button><button class="b pr" data-act="print" style="margin:0">🖨 Print Rate Quote</button></div><label style="margin-top:8px">Date on rate quotation<input type="date" data-rd="1" value="${S.setup.rdate}"></label><p class="hint">The A4 rate quotation for the selected table is shown below.</p><div class="tw"><table class="tb" style="min-width:0"><thead><tr><th>Material</th><th>Rate ₹</th><th>Per</th><th>Nickname</th><th></th></tr></thead><tbody>${tab().rates.map((m,i)=>`<tr><td><input data-rk="${i}" data-c="0" value="${esc(m[0])}"></td><td><input data-rk="${i}" data-c="1" inputmode="decimal" value="${m[1]}"></td><td><input data-rk="${i}" data-c="2" placeholder="SFT" value="${esc(m[2]||'')}"></td><td><input data-rk="${i}" data-c="3" placeholder="Short name" value="${esc(m[3]||'')}"></td><td class="rb"><button data-delrk="${i}">✕</button></td></tr>`).join('')}</tbody></table></div><button class="b" data-act="addrk">＋ Material</button></div></div>`;
+}
+
+// ---- A4 sheets (original template preserved exactly)
+function sheets(){const p=P(),co=S.setup.co,b=bill(),e=esc;let n=0;
+ const bt=`<section class="sheet" data-s="b"><div class="mob">Mob: ${e(co.mob)}</div><h2 class="cn">${e(co.name)}</h2><div class="tag">${e(co.tag)}</div><div class="desc">${e(co.desc)}</div><div class="ad">${e(co.addr)}</div>
+ <div class="to"><div><b>TO,<br>${e(p.client)}</b><br>${e(p.address)} ${e(p.secs.map(s=>secName(p,s)).filter(s=>s!=='-').join(', '))}</div><b>${dmy(p.date)}</b></div><div class="sub">Sub: ${e(co.sub)}</div>
+ <table><thead><tr><th style="width:9%">Sr. no</th><th>Particular</th><th style="width:14%">Qty</th><th style="width:11%">Rate</th><th style="width:17%">Amount</th></tr></thead><tbody>
+ ${b.L.map(l=>`<tr><td align="center"><b>${++n}</b></td><td><b>${e(disp(l.m))}</b></td><td align="right">${f2(l.q)}</td><td align="right">${fm(l.r)}</td><td align="right">${f2(l.a)}</td></tr>`).join('')}
+ ${b.X.filter(x=>x.label||x.a).map(x=>`<tr><td align="center"><b>${++n}</b></td><td><b>${e(x.label)}</b></td><td align="right">${+x.qty&&+x.rate?f2(x.qty):''}</td><td align="right">${+x.qty&&+x.rate?fm(x.rate):''}</td><td align="right">${f2(x.a)}</td></tr>`).join('')}
+ <tr class="g"><td colspan="4">Total</td><td align="right">${f2(b.sub)}</td></tr>${b.dp?`<tr><td colspan="3" style="border:0"></td><td>${fm(b.dp)}% Discount</td><td align="right">${f2(b.ds)}</td></tr>`:''}
+ <tr><td colspan="3" style="border:0"></td><td><b>Total =</b></td><td align="right" class="sh"><b>${f2(b.gt)}</b></td></tr></tbody></table>
+ <p class="note">Note: ${e(co.note)}</p><div class="sg"><span>Thanking you,</span><div>Yours faithfully<br>${e(co.name)}<br><br><br>${e(co.sign)}</div></div></section>`;
+ const st=`<section class="sheet" data-s="s"><h4>SUMMARY (${e(p.address)}${p.secs.length<2?' '+e(secName(p,p.secs[0])):''})</h4>${sumT()}</section>`;
+ let mr='';p.secs.forEach((s,k)=>{const out=C.secs[k].out;let last=out.length-1;while(last>=0&&out[last].blank)last--;mr+=`<tr><td class="dt" style="background:#ccc">${e(secName(p,s))}</td><td colspan="4"></td></tr>`;
+ for(let i=0;i<=Math.min(last+1,out.length-1);i++){const o=out[i],r=s.rows[i];mr+=o.blank?`<tr><td colspan="4" style="height:18px"></td><td align="right" class="${o.setTot!=null?'sh':''}">${o.setTot!=null?fm(o.setTot):''}</td></tr>`:`<tr><td><b>${e(r.room)}</b></td><td><b>${e(r.part)}</b></td><td>${e(r.dim)}</td><td align="center">${e(r.rep)}</td><td align="right">${o.err?'?':o.hasDim?fm(o.area):''}</td></tr>`}
+ });const mt=`<section class="sheet" data-s="m"><table><tbody><tr><td class="dt">${dmy(p.date)}</td><td colspan="4"><b>${e(p.address)}</b></td></tr>${mr}</tbody></table></section>`;
+ const rt=`<section class="sheet" data-s="r"><div class="mob">Mob: ${e(co.mob)}</div><h2 class="cn">${e(co.name)}</h2><div class="tag">${e(co.tag)}</div><div class="desc">${e(co.desc)}</div><div class="ad">${e(co.addr)}</div><div class="to" style="margin-bottom:22px"><div></div><b>${dmy(S.setup.rdate)}</b></div><div class="sub">Sub: ${e(co.sub)}</div><table><thead><tr><th style="width:10%">Sr No.</th><th>Particulars</th><th style="width:16%">Rate</th><th style="width:16%">Per</th></tr></thead><tbody>${tab().rates.map((r,i)=>`<tr><td align="center"><b>${i+1}</b></td><td><b>${e(r[0])}</b></td>${+r[1]?`<td align="right">${fm(r[1])}</td><td align="center">${e(r[2]||'')}</td>`:`<td colspan="2" align="center">${e(r[2]||'')}</td>`}</tr>`).join('')}</tbody></table><p class="note">Note: ${e(co.note)}</p><div class="sg"><span>Thanking you,</span><div>Yours faithfully<br>${e(co.name)}<br><br><br>${e(co.sign)}</div></div></section>`;
+ $('#sheets').innerHTML=bt+st+mt+rt;document.querySelectorAll('#sheets .sheet').forEach(s=>{const r=s.dataset.s==='r',on=S.tab==='st';s.style.display=(r===on)&&(r||S.pr[s.dataset.s])?'':'none'})}
+
+function lockUI(){
+  renderCloudBar();
+  const ro=roleRO();
+  if(!CL.on)return;
+  document.querySelectorAll('#body input:not([data-pr]):not(#impFile),#body select,#body textarea,#body button:not([data-act=print]):not([data-act=gotoPv]):not([data-act=csvm]):not([data-act=csvb]):not([data-act=wabill]):not([data-act=exportjson]):not([data-act=pinmodal]):not([data-act=copyinvite]),#hd input,#hd select,#tabs [data-act=delp]').forEach(e=>{
+    if(e.disabled!==ro)e.disabled=ro;
+  });
+}
+
+function all(opts={}){calc();document.body.dataset.view=S.tab;side();hd();tabs();({m:bodyM,s:bodyS,f:bodyF,pv:bodyPv,st:bodySt})[S.tab]();sheets();lockUI();if(!opts.skipSave)save(opts)}
+
+// ---- CSV / WhatsApp / JSON Backup helpers
+const dlFile=(content,name,type='text/plain;charset=utf-8')=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+const csvEsc=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+function exportMeasureCSV(){
+  const p=P(),lines=[['Project',p.name,'Client',p.client,'Date',dmy(p.date)].map(csvEsc).join(','),['Section','Room','Particular','Measurement','Repeat','Final Ft','Material'].map(csvEsc).join(',')];
+  p.secs.forEach((s,k)=>{const out=C.secs[k].out;s.rows.forEach((r,i)=>{const o=out[i];if(o.blank&&o.setTot==null)return;lines.push([secName(p,s),r.room,r.part,r.dim,r.rep,o.setTot!=null?fm(o.setTot):(o.hasDim?fm(o.area):''),o.setMat||o.mat||''].map(csvEsc).join(','))})});
+  dlFile('\uFEFF'+lines.join('\r\n'),(p.name||'measurement').replace(/[^\w\-]+/g,'_')+'_measurements.csv','text/csv;charset=utf-8');
+  toast('Measurement CSV downloaded');
+}
+function exportBillCSV(){
+  const p=P(),b=bill(),lines=[['Project',p.name,'Client',p.client,'Date',dmy(p.date)].map(csvEsc).join(','),['Sr','Particular','Qty','Rate','Amount'].map(csvEsc).join(',')];
+  let n=0;b.L.forEach(l=>lines.push([++n,disp(l.m),fm(l.q),fm(l.r),fm(l.a)].map(csvEsc).join(',')));
+  b.X.filter(x=>x.label||x.a).forEach(x=>lines.push([++n,x.label,x.qty,x.rate,fm(x.a)].map(csvEsc).join(',')));
+  lines.push(['','Total','','',fm(b.sub)].map(csvEsc).join(','));
+  if(b.dp)lines.push(['',`Discount (${fm(b.dp)}%)`,'','',fm(-b.ds)].map(csvEsc).join(','));
+  lines.push(['','Grand Total (INR)','','',fm(b.gt)].map(csvEsc).join(','));
+  dlFile('\uFEFF'+lines.join('\r\n'),(p.name||'bill').replace(/[^\w\-]+/g,'_')+'_bill.csv','text/csv;charset=utf-8');
+  toast('Bill CSV downloaded');
+}
+function shareWhatsAppBill(){
+  const p=P(),b=bill(),co=S.setup.co;
+  const lines=[`*${co.name}*`,`Estimate: ${p.name}${p.client?' ('+p.client+')':''}`,`Date: ${dmy(p.date)}`,''];
+  b.L.forEach((l,i)=>lines.push(`${i+1}. ${disp(l.m)}: ${f2(l.q)} × ₹${fm(l.r)} = ₹${f2(l.a)}`));
+  b.X.filter(x=>x.label||x.a).forEach((x,i)=>lines.push(`${b.L.length+i+1}. ${x.label}: ₹${f2(x.a)}`));
+  lines.push('',`Subtotal: ₹${f2(b.sub)}`);
+  if(b.dp)lines.push(`Discount (${fm(b.dp)}%): -₹${f2(b.ds)}`);
+  lines.push(`*Grand Total: ₹${f2(b.gt)}*`);
+  window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+}
+function exportJSONBackup(){
+  const payload={app:'contractor-estimator',version:1,exportedAt:new Date().toISOString(),setup:S.setup,projects:S.projects};
+  dlFile(JSON.stringify(payload,null,2),`contractor-backup-${new Date().toISOString().slice(0,10)}.json`,'application/json');
+  toast('Backup JSON downloaded');
+}
+async function importJSONBackup(file){
+  try{
+    const txt=await file.text();const d=JSON.parse(txt);
+    if(!d||!Array.isArray(d.projects))throw new Error('Invalid backup file.');
+    if(!confirm(`Import ${d.projects.length} project(s) from backup? Existing projects with different IDs will be kept safely.`))return;
+    if(d.setup&&(!CL.on||CL.admin)){S.setup=normalizeSetup(d.setup);saveSetupCloud()}
+    for(const rp of d.projects){
+      if(!rp||!rp.id)continue;
+      if(!rp.secs)rp.secs=[newSec('','',blanks(12))];
+      if(!rp.snap)rp.snap=snapOf(S.setup.defTable);
+      if(CL.on&&!rp.owner)rp.owner=CL.uid;
+      const idx=S.projects.findIndex(x=>x.id===rp.id);
+      if(idx>=0)S.projects[idx]=rp;else S.projects.push(rp);
+      dirtyIds.add(rp.id);
+      if(CL.on&&isEd(rp))await pushProject(rp);
+    }
+    saveDirty();
+    if(!S.projects.find(x=>x.id===S.cur))S.cur=S.projects[0].id;
+    all({localOnly:true});toast('Backup imported & synced!');
+  }catch(err){toast('Import failed: '+err.message)}
+}
+
+// ---- events
+const body=$('#body');
+body.oninput=e=>{const t=e.target,d=t.dataset,p=P();let touched='none';
+ if(d.f){const{k,i}=ctx(t),rows=p.secs[k].rows;rows[i][d.f]=t.value;if(i===rows.length-1&&t.value.trim()){rows.push(R('','',''));tbl(k).insertAdjacentHTML('beforeend',rowM(rows[rows.length-1],rows.length-1))}touched='proj'}
+ else if(d.sf){p.secs[+d.sk][d.sf]=t.value;touched='proj'}
+ else if(d.m!=null){p.rates[d.m]=t.value===''?undefined:+t.value;const sr=snap().rates,x=sr.find(r=>r[0]===d.m);if(x)x[1]=+t.value||0;else sr.push([d.m,+t.value||0]);touched='proj'}
+ else if(d.x){p.extras.find(x=>x.id===d.id)[d.x]=t.value;touched='proj'}
+ else if('dc'in d){p.discount=t.value;touched='proj'}
+ else if(d.nn!=null){nick(d.nn,t.value);touched='proj'}
+ else if(d.co){S.setup.co[d.co]=t.value;touched='setup'}
+ else if(d.mk!=null){S.setup.master[+d.mk][+d.c]=t.value;touched='setup'}
+ else if(d.rk!=null){tab().rates[+d.rk][+d.c]=+d.c===1?+t.value:t.value;touched='setup'}
+ else if(d.tn!=null){tab().name=t.value;touched='setup'}
+ else if(d.rd!=null){S.setup.rdate=t.value;touched='setup'}
+ calc();if(d.f)updM();if(S.tab==='f')updF();sheets();save({scope:touched})};
+
+body.onchange=e=>{const t=e.target,d=t.dataset,p=P();
+ if(d.k){if(t.value)p.ov[d.k]=t.value;else delete p.ov[d.k];calc();updM();sheets();save({scope:'proj'})}
+ else if(d.pr){S.pr[d.pr]=t.checked;sheets();save({localOnly:true})}
+ else if(d.sel!=null){S.setup.sel=t.value;save({localOnly:true});bodySt();lockUI()}
+ else if(d.tn!=null){bodySt();lockUI()}
+ else if(t.id==='impFile'&&t.files&&t.files[0]){importJSONBackup(t.files[0]);t.value=''}};
+
+$('#side').addEventListener('input',e=>{if(e.target.id==='psearch'){searchQ=e.target.value;const pos=e.target.selectionStart;side();const s=$('#psearch');if(s){s.focus();try{s.setSelectionRange(pos,pos)}catch{}}}});
+
+const NEXT={room:'part',part:'dim',dim:'rep'};const tbl=k=>document.querySelector(`table.mtab[data-s="${k}"] tbody`),ctx=t=>({k:+t.closest('table').dataset.s,i:+t.closest('tr').dataset.i});
+function go(k,i,f){if(i<0)return;const rows=P().secs[k].rows,tb=tbl(k);while(tb.rows.length<=i){rows.push(R('','',''));tb.insertAdjacentHTML('beforeend',rowM(rows[rows.length-1],rows.length-1))}calc();updM();const n=tb.rows[i].querySelector(`[data-f="${f}"]`);n.focus();n.select()}
+body.onkeydown=e=>{const t=e.target,f=t.dataset.f;if(!f)return;const tr=t.closest('tr'),i=+tr.dataset.i,k=+t.closest('table').dataset.s;
+ if(e.key==='Enter'){e.preventDefault();if(e.shiftKey)go(k,i-1,f);else if(e.ctrlKey)go(k,i+1,'room');else if(NEXT[f]){const n=tr.querySelector(`[data-f="${NEXT[f]}"]`);n.focus();n.select()}else go(k,i+1,'part')}
+ else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&f!=='part'&&f!=='room'){e.preventDefault();go(k,i+(e.key==='ArrowUp'?-1:1),f)}};
+body.onfocusout=e=>{const t=e.target;if(t.dataset.f==='dim'){const v=tidy(t.value);if(v!==t.value){t.value=v;P().secs[+t.closest('table').dataset.s].rows[+t.closest('tr').dataset.i].dim=v;calc();updM();sheets();save({scope:'proj'})}}};
+body.onpaste=e=>{const t=e.target,f=t.dataset.f;if(!f)return;const tx=e.clipboardData.getData('text');if(!/[\n\t]/.test(tx.trim()))return;e.preventDefault();const cols=['room','part','dim','rep'],p=P(),rw=p.secs[+t.closest('table').dataset.s].rows,i=+t.closest('tr').dataset.i,c0=cols.indexOf(f);
+ tx.replace(/\r/g,'').replace(/\n$/,'').split('\n').forEach((ln,k)=>{while(i+k>=rw.length)rw.push(R('','',''));ln.split('\t').forEach((v,j)=>{const c=cols[c0+j];if(c)rw[i+k][c]=c==='dim'?tidy(v):v.trim()})});bodyM();lockUI();sheets();save({scope:'proj'})};
+$('#hd').oninput=e=>{const k=e.target.dataset.p;if(k){P()[k]=e.target.value;if(k==='name'){const b=document.querySelector(`[data-pj="${P().id}"] .pn`);if(b)b.textContent='P'+(S.projects.findIndex(x=>x.id===P().id)+1)+': '+P().name;const mb=$('#mobTitle');if(mb)mb.textContent=P().name}calc();sheets();save({scope:'proj'})}};
+$('#hd').onchange=e=>{const v=e.target.dataset.p;if(v==='tid'){const p=P();p.snap=snapOf(e.target.value);p.rates={};all({scope:'proj'})}else if(v==='mode')all({scope:'proj'});else side()};
+
+// ---- on-screen numeric keypad (touch devices)
+let kt=null,nat=false;const mob=()=>matchMedia('(pointer:coarse)').matches||innerWidth<800,isK=t=>t.matches&&t.matches('[data-f=dim],[data-f=rep]');
+const KP=document.createElement('div');KP.id='kp';KP.className='np';
+KP.innerHTML='<div class="kt"><button data-kk="abc">ABC keyboard</button><button data-kk="hide">Hide ▾</button></div><div class="kg">'+['7','8','9','⌫','4','5','6','×','1','2','3','+','0',"'",'"','-','/',' ','C','↵'].map(k=>'<button data-kk="'+esc(k)+'">'+({' ':'Space','C':'Clear all','↵':'Next ↵'}[k]||esc(k))+'</button>').join('')+'</div>';
+document.body.appendChild(KP);const reveal=t=>{const h=KP.offsetHeight;document.body.style.setProperty('--kph',h+'px');const r=t.getBoundingClientRect();window.scrollBy(0,r.top+r.height/2-(innerHeight-h)*.4)};
+KP.addEventListener('mousedown',e=>e.preventDefault());
+KP.addEventListener('pointerdown',e=>{e.preventDefault();const b=e.target.closest('button'),t=kt;if(!b||!t)return;const k=b.dataset.kk;
+ if(k==='hide'){t.blur();KP.classList.remove('on');document.body.classList.remove('kpo');kt=null;return}
+ if(k==='abc'){nat=true;t.setAttribute('inputmode','text');t.blur();t.focus();return}
+ if(k==='↵'){t.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));return}
+ const a=t.selectionStart??t.value.length,z=t.selectionEnd??a;
+ if(k==='C')t.value='';else if(k==='⌫'){if(a!==z)t.setRangeText('',a,z,'end');else if(a>0)t.setRangeText('',a-1,a,'end')}else t.setRangeText(k,a,z,'end');
+ t.dispatchEvent(new Event('input',{bubbles:true}))});
+document.addEventListener('pointerdown',e=>{const t=e.target;if(t.matches&&isK(t)&&mob()&&!nat)t.setAttribute('inputmode','none')},true);
+document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('[data-f=room],[data-f=part]'))nat=false;
+ if(isK(t)&&mob()&&!nat){kt=t;t.setAttribute('inputmode','none');KP.classList.add('on');document.body.classList.add('kpo');setTimeout(()=>{reveal(t);setTimeout(()=>reveal(t),120)},60)}
+ else if(!KP.contains(t)){KP.classList.remove('on');document.body.classList.remove('kpo');kt=null}});
+
+// ---- click delegation
+document.onclick=e=>{
+  const b=e.target.closest('[data-pj],[data-tab],[data-act],[data-del],[data-ins],[data-delx],[data-delmk],[data-delrk],[data-delsec]');if(!b)return;
+  const d=b.dataset,p=P();
+  if(d.act==='closedrawer'){closeDrawer();return}
+  if(d.act==='theme'){toggleTheme();return}
+  if(d.act==='print'){window.print();return}
+  if(d.act==='gotoPv'){S.tab='pv';all({localOnly:true});return}
+  if(d.act==='csvm'){exportMeasureCSV();return}
+  if(d.act==='csvb'){exportBillCSV();return}
+  if(d.act==='wabill'){shareWhatsAppBill();return}
+  if(d.act==='exportjson'){exportJSONBackup();return}
+  if(d.act==='importjson'){const f=$('#impFile');if(f)f.click();return}
+  if(d.act==='pinmodal'){openPinModal();return}
+  if(d.act==='copyinvite'){copyText(location.href.split('#')[0].split('?')[0],'App link copied!');return}
+  if(d.act==='openauth'){openAuthModal();return}
+  if(d.act==='logout'){doSignOut();return}
+  if(d.pj){S.cur=d.pj;if(S.tab==='st')S.tab='m';closeDrawer();all({localOnly:true});return}
+  if(d.tab){S.tab=d.tab;closeDrawer();all({localOnly:true});return}
+  if(d.act==='newp'){
+    if(CL.on&&!CL.uid)return;
+    const q=newP();q.snap=snapOf(S.setup.defTable);if(CL.on)q.owner=CL.uid;
+    S.projects.push(q);S.cur=q.id;S.tab='m';closeDrawer();all({scope:'proj'});return
+  }
+  if(d.act==='togglevis'){
+    if(!CL.on||!CL.admin)return;
+    p.is_private=!p.is_private;all({scope:'proj'});
+    toast(p.is_private?'Project set to Private (Admin only)':'Project set to Shared (View-only for team)');return
+  }
+  if(d.act==='delp'){
+    if(!isEd(p))return;
+    if(!d.arm){b.dataset.arm=1;b.textContent='Click again to delete';return}
+    deleteProjectCloud(p);
+    if(S.projects.length>1){S.projects=S.projects.filter(x=>x.id!==p.id);S.cur=S.projects[0].id}
+    else{Object.assign(p,newP(),{id:p.id,owner:CL.on?CL.uid:undefined});p.snap=snapOf(S.setup.defTable);save({scope:'proj'})}
+    all({localOnly:true});return
+  }
+  if(d.act==='rows'){p.secs[+d.sk].rows.push(...blanks(10));bodyM();lockUI();save({scope:'proj'})}
+  else if(d.del!=null){p.secs[+b.closest('table').dataset.s].rows.splice(+d.del,1);bodyM();lockUI();sheets();save({scope:'proj'})}
+  else if(d.ins!=null){p.secs[+b.closest('table').dataset.s].rows.splice(+d.ins+1,0,R('','',''));bodyM();lockUI();sheets();save({scope:'proj'})}
+  else if(d.act==='addsec'){p.secs.push(newSec());bodyM();lockUI();const q=document.querySelectorAll('[data-sf]');if(q.length)q[q.length-(p.mode==='both'?2:1)].focus();save({scope:'proj'})}
+  else if(d.delsec!=null){p.secs.splice(+d.delsec,1);bodyM();lockUI();sheets();save({scope:'proj'})}
+  else if(d.act==='addx'){p.extras.push({id:uid(),label:'',qty:'',rate:'',amt:''});bodyF();lockUI();save({scope:'proj'})}
+  else if(d.delx){p.extras=p.extras.filter(x=>x.id!==d.delx);bodyF();lockUI();sheets();save({scope:'proj'})}
+  else if(d.act==='addmk'){S.setup.master.push(['','POP']);bodySt();lockUI();save({scope:'setup'})}
+  else if(d.delmk!=null){S.setup.master.splice(+d.delmk,1);bodySt();lockUI();save({scope:'setup'})}
+  else if(d.act==='addrk'){tab().rates.push(['New',0]);bodySt();lockUI();save({scope:'setup'})}
+  else if(d.delrk!=null){tab().rates.splice(+d.delrk,1);bodySt();lockUI();save({scope:'setup'})}
+  else if(d.act==='newtab'){const t=tab(),n={id:uid(),name:t.name+' copy',rates:t.rates.map(x=>[...x])};S.setup.tables.push(n);S.setup.sel=n.id;bodySt();lockUI();save({scope:'setup'})}
+  else if(d.act==='deftab'){S.setup.defTable=tab().id;bodySt();lockUI();save({scope:'setup'})}
+  else if(d.act==='deltab'){if(S.setup.tables.length<2)return;if(!d.arm){b.dataset.arm=1;b.textContent='Click again to delete';return}const id=tab().id;S.setup.tables=S.setup.tables.filter(t=>t.id!==id);if(S.setup.defTable===id)S.setup.defTable=S.setup.tables[0].id;S.setup.sel=S.setup.tables[0].id;bodySt();lockUI();save({scope:'setup'})}
+  else if(d.act==='reapply'){p.snap=snapOf(snap().tid);p.rates={};bodyF();lockUI();sheets();save({scope:'proj'})}
+  else if(d.act==='savetab'){const n={id:uid(),name:p.name+' rates',rates:snap().rates.map(x=>[...x])};C.mats.forEach(m=>{if(!n.rates.some(x=>x[0]===m))n.rates.push([m,0])});S.setup.tables.push(n);S.setup.sel=n.id;b.textContent='Saved in Setup as "'+n.name+'"';save({scope:'setup'})}
+};
+
+// =========================================================================
+// SUPABASE CLOUD SYNC + REALTIME + AUTH + SECRET PIN RBAC
+// =========================================================================
+const setSyncState=st=>{CL.syncState=st;renderCloudBar()};
+window.addEventListener('beforeunload',e=>{if(CL.on&&dirtyIds.size>0&&navigator.onLine){e.preventDefault();e.returnValue=''}});
+window.addEventListener('online',()=>{if(CL.on){flushDirty()}});
+window.addEventListener('offline',()=>{if(CL.on)setSyncState('offline')});
+
+async function callGateway(payload, token){
+  const headers={'Content-Type':'application/json'};
+  if(token)headers['Authorization']='Bearer '+token;
+  const res=await fetch(FN_URL,{method:'POST',headers,body:JSON.stringify(payload)});
+  const data=await res.json().catch(()=>({ok:false,error:'Unexpected server response.'}));
+  if(!res.ok||data.ok===false)throw new Error(data.error||('Request failed ('+res.status+')'));
+  return data;
+}
+
+window.cloudPush=(opts={})=>{
+  if(!CL.on)return;
+  const sc=opts.scope||'both';
+  if(sc==='proj'||sc==='both'){
+    const p=P();
+    if(p&&isEd(p)&&!blankP(p)){dirtyIds.add(p.id);saveDirty()}
+  }
+  clearTimeout(CL.timer);
+  CL.timer=setTimeout(()=>{if(sc==='setup'||sc==='both')saveSetupCloud();flushDirty()},650);
+};
+
+async function saveSetupCloud(){
+  if(!CL.on||!CL.admin||!CL.setupSeen)return;
+  const s=JSON.stringify(S.setup);
+  if(s===CL.setupStr)return;
+  if(!navigator.onLine){setSyncState('offline');return}
+  setSyncState('syncing');
+  const {error}=await CL.sb.from('app_setup').upsert({id:1,data:S.setup,updated_by:CL.uid});
+  if(error){console.error('Setup save error:',error);setSyncState('error');return}
+  CL.setupStr=s;
+  setSyncState(dirtyIds.size?'syncing':'synced');
+}
+
+async function pushProject(p){
+  if(!CL.on||!p||!isEd(p)||blankP(p))return true;
+  if(!p.owner)p.owner=CL.uid;
+  delete p.tmp;
+  const row={id:p.id,owner_id:p.owner,name:p.name||'New project',is_private:CL.admin?!!p.is_private:false,data:p};
+  const {error}=await CL.sb.from('projects').upsert(row);
+  if(error){console.error('Project save error:',error);return false}
+  CL.last[p.id]=JSON.stringify(p);
+  dirtyIds.delete(p.id);saveDirty();
+  return true;
+}
+
+async function flushDirty(){
+  if(!CL.on||!dirtyIds.size){if(CL.on)setSyncState(navigator.onLine?'synced':'offline');return}
+  if(!navigator.onLine){setSyncState('offline');return}
+  setSyncState('syncing');
+  let okAll=true;
+  for(const id of [...dirtyIds]){
+    const p=S.projects.find(x=>x.id===id);
+    if(!p){dirtyIds.delete(id);saveDirty();continue}
+    const ok=await pushProject(p);
+    if(!ok)okAll=false;
+  }
+  setSyncState(okAll?'synced':'error');
+}
+
+async function deleteProjectCloud(p){
+  if(!CL.on||!p||!p.id||!isEd(p))return;
+  dirtyIds.delete(p.id);saveDirty();delete CL.last[p.id];
+  const {error}=await CL.sb.from('projects').delete().eq('id',p.id);
+  if(error)console.error('Delete error:',error);
+}
+
+function applyRemoteProject(row){
+  if(!row||!row.data)return;
+  const r={...row.data,id:row.id,owner:row.owner_id,is_private:!!row.is_private,name:row.name||row.data.name||'New project'};
+  if(!r.secs)r.secs=[newSec('','',blanks(12))];
+  if(!r.snap)r.snap=snapOf(S.setup.defTable);
+  const j=JSON.stringify(r);
+  const idx=S.projects.findIndex(x=>x.id===r.id);
+  if(idx<0){
+    S.projects.push(r);CL.last[r.id]=j;
+    S.projects=S.projects.filter(x=>!x.tmp||S.projects.length===1);
+    saveLocal();cref(false);return;
+  }
+  if(dirtyIds.has(r.id))return; // keep local unsaved edits safe
+  if(CL.last[r.id]===j)return;
+  const active=document.activeElement;
+  const editingSame=r.id===S.cur&&active&&active.matches&&active.matches('#body input,#body select,#hd input,#hd select')&&!active.disabled;
+  CL.last[r.id]=j;S.projects[idx]=r;saveLocal();
+  if(!editingSame)cref(true);
+}
+
+function removeRemoteProject(id){
+  if(dirtyIds.has(id))return;
+  const before=S.projects.length;
+  S.projects=S.projects.filter(x=>x.id!==id);
+  if(S.projects.length===before)return;
+  delete CL.last[id];
+  ensureAtLeastOneProject();
+  saveLocal();cref(true);
+}
+
+function ensureAtLeastOneProject(){
+  if(S.projects.length>1)S.projects=S.projects.filter(x=>!x.tmp);
+  if(!S.projects.length){
+    const q=newP();q.snap=snapOf(S.setup.defTable);q.owner=CL.uid;q.tmp=1;
+    S.projects.push(q);
+  }
+  if(!S.projects.find(x=>x.id===S.cur))S.cur=S.projects[0].id;
+}
+
+function cref(refreshMain){
+  side();
+  if(!refreshMain){lockUI();return}
+  const a=document.activeElement;
+  if(a&&a.matches&&a.matches('#body input,#body select,#hd input,#hd select')&&!a.disabled&&isEd(P())){lockUI();return}
+  all({localOnly:true});
+}
+
+async function loadProfiles(){
+  const {data}=await CL.sb.from('profiles').select('id,display_name,role,created_at').order('created_at',{ascending:true});
+  if(!data)return;
+  CL.members=data;
+  CL.names={};
+  data.forEach(m=>{CL.names[m.id]=m.display_name});
+  const me=data.find(m=>m.id===CL.uid);
+  if(me){CL.name=me.display_name;CL.admin=(me.role==='admin')}
+  side();if(S.tab==='st'){bodySt()}lockUI();
+}
+
+async function loadCloudData(){
+  setSyncState('syncing');
+  await loadProfiles();
+
+  // Setup
+  const {data:setupRow,error:setupErr}=await CL.sb.from('app_setup').select('data').eq('id',1).maybeSingle();
+  if(!setupErr&&setupRow&&setupRow.data){
+    CL.setupSeen=true;
+    S.setup=normalizeSetup(setupRow.data);
+    CL.setupStr=JSON.stringify(S.setup);
+  }else if(!setupErr&&!setupRow&&CL.admin){
+    CL.setupSeen=true;
+    CL.setupStr=JSON.stringify(S.setup);
+    await CL.sb.from('app_setup').upsert({id:1,data:S.setup,updated_by:CL.uid});
+  }else{
+    CL.setupSeen=true;
+  }
+
+  // Projects (RLS automatically filters out Admin private projects for members!)
+  const {data:projRows,error:projErr}=await CL.sb.from('projects').select('id,owner_id,name,is_private,data,updated_at').order('updated_at',{ascending:true});
+  if(projErr){console.error('Load projects error:',projErr);setSyncState('error');return}
+
+  const localUnsynced=CL.admin?S.projects.filter(p=>!p.owner&&!blankP(p)):[];
+  const remoteMap=new Map();
+  (projRows||[]).forEach(row=>{
+    const r={...row.data,id:row.id,owner:row.owner_id,is_private:!!row.is_private,name:row.name||row.data.name||'New project'};
+    if(!r.secs)r.secs=[newSec('','',blanks(12))];
+    if(!r.snap)r.snap=snapOf(S.setup.defTable);
+    remoteMap.set(r.id,r);
+    CL.last[r.id]=JSON.stringify(r);
+  });
+
+  // Preserve any local dirty projects during offline reload
+  S.projects.forEach(p=>{if(dirtyIds.has(p.id)&&!remoteMap.has(p.id)&&isEd(p))remoteMap.set(p.id,p)});
+  // Keep admin's pre-existing local projects (e.g., Kandivali 1301 sample or local work) & upload them
+  if(CL.admin&&remoteMap.size===0&&localUnsynced.length>0){
+    for(const p of localUnsynced){p.owner=CL.uid;remoteMap.set(p.id,p);dirtyIds.add(p.id)}
+    saveDirty();
+  }else if(CL.admin&&localUnsynced.length>0){
+    for(const p of localUnsynced){if(!remoteMap.has(p.id)){p.owner=CL.uid;remoteMap.set(p.id,p);dirtyIds.add(p.id)}}
+    saveDirty();
+  }
+
+  S.projects=[...remoteMap.values()];
+  ensureAtLeastOneProject();
+  saveLocal();
+  all({localOnly:true});
+  if(dirtyIds.size>0)await flushDirty();
+  else setSyncState('synced');
+  subscribeRealtime();
+}
+
+function subscribeRealtime(){
+  if(CL.ch){CL.sb.removeChannel(CL.ch);CL.ch=null}
+  CL.ch=CL.sb.channel('ce-live-sync')
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'projects'},p=>applyRemoteProject(p.new))
+    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'projects'},p=>applyRemoteProject(p.new))
+    .on('postgres_changes',{event:'DELETE',schema:'public',table:'projects'},p=>removeRemoteProject(p.old?.id))
+    .on('postgres_changes',{event:'*',schema:'public',table:'app_setup'},p=>{
+      if(!p.new||!p.new.data)return;
+      const j=JSON.stringify(normalizeSetup(p.new.data));
+      if(j===CL.setupStr)return;
+      S.setup=JSON.parse(j);CL.setupStr=j;saveLocal();cref(true);
+    })
+    .on('postgres_changes',{event:'*',schema:'public',table:'profiles'},()=>loadProfiles())
+    .subscribe(status=>{if(status==='SUBSCRIBED'&&!dirtyIds.size)setSyncState('synced')});
+}
+
+async function onSignedIn(session){
+  CL.on=true;CL.localMode=false;CL.uid=session.user.id;CL.email=session.user.email||'';
+  $('#authBg').classList.add('hide');
+  await loadCloudData();
+}
+
+async function doSignOut(){
+  if(dirtyIds.size>0&&!confirm('Some edits have not finished syncing yet. Sign out anyway?'))return;
+  if(CL.ch){CL.sb.removeChannel(CL.ch);CL.ch=null}
+  await CL.sb.auth.signOut().catch(()=>{});
+  CL.on=false;CL.uid='';CL.name='';CL.email='';CL.admin=false;CL.last={};CL.setupSeen=false;CL.setupStr='';CL.members=[];
+  dirtyIds.clear();saveDirty();
+  // Reset local view cleanly without deleting any cloud data
+  S={projects:[newP()],tab:'m',setup:normalizeSetup(JSON.parse(JSON.stringify(SETUP))),pr:{b:1,s:1,m:1}};
+  S.projects[0].snap=snapOf(S.setup.defTable);S.cur=S.projects[0].id;
+  saveLocal();all({localOnly:true});
+  setSyncState('local');
+  openAuthModal();
+}
+
+// ---- PIN Modal (Admin: welcome / rotate / share)
+function showSecretPinOnce(pin,isFirst=false){
+  const appLink=location.href.split('#')[0].split('?')[0];
+  const waMsg=`*Contractor Estimator — Team Access*\nOpen App: ${appLink}\nSecret PIN: *${pin}*\n\nTap "Join with PIN", enter your name & this PIN. Past/ongoing projects are view-only; you can create & edit your own projects.`;
+  $('#pinBody').innerHTML=
+    `<h3 style="margin:0 0 6px">${isFirst?'🎉 Admin Account Created!':'🔑 New Secret PIN Ready'}</h3>`+
+    `<p class="hint" style="margin:0 0 8px">Save this Secret PIN now! For maximum security, only its encrypted hash is stored on the server — you can rotate to a new PIN anytime without losing any data.</p>`+
+    `<div class="pin-box">${esc(pin)}</div>`+
+    `<div class="bar" style="justify-content:center">`+
+    `<button type="button" class="b pr" id="cpPinBtn" style="margin:0">📋 Copy PIN</button>`+
+    `<a class="b" style="margin:0;text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(waMsg)}">💬 Share on WhatsApp</a>`+
+    `</div>`+
+    `<div style="text-align:right;margin-top:14px"><button type="button" class="b" id="closePinBtn" style="margin:0">Done</button></div>`;
+  $('#cpPinBtn').onclick=()=>copyText(pin,'Secret PIN copied!');
+  $('#closePinBtn').onclick=()=>$('#pinBg').classList.add('hide');
+  $('#pinBg').classList.remove('hide');
+}
+
+async function openPinModal(){
+  if(!CL.on||!CL.admin)return;
+  $('#pinBody').innerHTML=`<h3 style="margin:0 0 6px">🔑 Team Secret PIN</h3><p class="hint">Loading status…</p>`;
+  $('#pinBg').classList.remove('hide');
+  try{
+    const {data:{session}}=await CL.sb.auth.getSession();
+    const info=await callGateway({action:'admin_pin_status'},session?.access_token);
+    $('#pinBody').innerHTML=
+      `<h3 style="margin:0 0 6px">🔑 Team Secret PIN</h3>`+
+      `<p class="hint" style="margin:0 0 8px">Current PIN version: <b>v${info.pinVersion}</b> · Team members: <b>${info.membersCount}</b></p>`+
+      `<p class="hint" style="margin:0 0 10px">For privacy, your PIN is stored as a one-way bcrypt hash — nobody (not even the database) can read it. If you forgot it or want to revoke access for new joiners, set a new PIN below (existing project data is never touched).</p>`+
+      `<div class="af"><label>Custom new PIN (4–8 digits, optional — leave blank to auto-generate)<input id="newPinInp" inputmode="numeric" maxlength="8" placeholder="e.g. 482910"></label>`+
+      `<div id="pinErr"></div>`+
+      `<div class="bar"><button type="button" class="b pr" id="rotPinBtn" style="margin:0">↻ Set / Rotate Secret PIN</button><button type="button" class="b" id="closePinBtn" style="margin:0">Close</button></div></div>`;
+    $('#closePinBtn').onclick=()=>$('#pinBg').classList.add('hide');
+    $('#rotPinBtn').onclick=async()=>{
+      const cp=($('#newPinInp').value||'').trim();
+      if(cp&&!/^\d{4,8}$/.test(cp)){$('#pinErr').innerHTML='<div class="aerr">PIN must be 4 to 8 digits.</div>';return}
+      $('#rotPinBtn').disabled=true;$('#rotPinBtn').textContent='Updating…';
+      try{
+        const res=await callGateway({action:'rotate_pin',customPin:cp||undefined},session?.access_token);
+        showSecretPinOnce(res.pin,false);
+      }catch(err){$('#pinErr').innerHTML=`<div class="aerr">${esc(err.message)}</div>`;$('#rotPinBtn').disabled=false;$('#rotPinBtn').textContent='↻ Set / Rotate Secret PIN'}
+    };
+  }catch(err){
+    $('#pinBody').innerHTML=`<h3 style="margin:0 0 6px">🔑 Team Secret PIN</h3><div class="aerr">${esc(err.message)}</div><div style="text-align:right;margin-top:12px"><button type="button" class="b" id="closePinBtn" style="margin:0">Close</button></div>`;
+    $('#closePinBtn').onclick=()=>$('#pinBg').classList.add('hide');
+  }
+}
+
+function showQuickRecoveryModal(email,password,name){
+  $('#pinBody').innerHTML=
+    `<h3 style="margin:0 0 6px">Welcome, ${esc(name)}!</h3>`+
+    `<p class="hint" style="margin:0 0 8px">You are signed in automatically on this device. Save this personal login if you want to edit your own projects from another phone later:</p>`+
+    `<div class="card" style="margin:8px 0;font-size:12px;word-break:break-all"><b>ID:</b> ${esc(email)}<br><b>Passcode:</b> ${esc(password)}</div>`+
+    `<div class="bar"><button type="button" class="b" id="cpRecBtn" style="margin:0">📋 Copy Recovery Login</button><button type="button" class="b pr" id="closePinBtn" style="margin:0">Start Working</button></div>`;
+  $('#cpRecBtn').onclick=()=>copyText(`ID: ${email}\nPasscode: ${password}`,'Recovery login copied!');
+  $('#closePinBtn').onclick=()=>$('#pinBg').classList.add('hide');
+  $('#pinBg').classList.remove('hide');
+}
+
+// ---- Auth Modal
+let authHasAdmin=true,authTab='signin';
+function setAuthMsg(msg,type='err'){
+  $('#authMsg').innerHTML=msg?`<div class="${type==='ok'?'aok':'aerr'}" style="margin-bottom:10px">${esc(msg)}</div>`:'';
+}
+function renderAuthModal(){
+  const tabsHtml=authHasAdmin
+    ?`<button type="button" class="${authTab==='signin'?'on':''}" data-at="signin">Sign In</button><button type="button" class="${authTab==='pin'?'on':''}" data-at="pin">Join with PIN</button>`
+    :`<button type="button" class="on" data-at="setup">First-Time Admin Setup</button>`;
+  $('#authTabs').innerHTML=tabsHtml;
+  $('#authTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{authTab=b.dataset.at;setAuthMsg('');renderAuthModal()});
+  $('#authSub').textContent=authHasAdmin?'Private cloud sync across all your devices':'No Admin yet — first user becomes Admin & gets a Secret PIN';
+
+  if(!authHasAdmin||authTab==='setup'){
+    $('#authForm').innerHTML=`<form class="af" id="fSetup">
+      <label>Your Name<input id="aName" required placeholder="e.g. Krishna Gupta"></label>
+      <label>Email Address<input id="aEmail" type="email" required placeholder="you@example.com" autocomplete="email"></label>
+      <label>Password (min 6 chars)<input id="aPass" type="password" required minlength="6" autocomplete="new-password"></label>
+      <label>Secret PIN for Team (4–8 digits, optional)<input id="aPin" inputmode="numeric" maxlength="8" placeholder="Leave blank to auto-generate"></label>
+      <button type="submit" class="b pr" style="margin:4px 0 0;width:100%">Create Admin Account &amp; Get Secret PIN</button>
+    </form>`;
+    $('#fSetup').onsubmit=async e=>{
+      e.preventDefault();setAuthMsg('');
+      const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Creating Admin…';
+      try{
+        const name=$('#aName').value.trim(),email=$('#aEmail').value.trim().toLowerCase(),password=$('#aPass').value,customPin=$('#aPin').value.trim();
+        const res=await callGateway({action:'setup_admin',name,email,password,customPin:customPin||undefined});
+        const {data,error}=await CL.sb.auth.signInWithPassword({email:res.email,password});
+        if(error)throw error;
+        authHasAdmin=true;
+        await onSignedIn(data.session);
+        showSecretPinOnce(res.pin,true);
+      }catch(err){setAuthMsg(err.message);btn.disabled=false;btn.textContent='Create Admin Account & Get Secret PIN'}
+    };
+  }else if(authTab==='signin'){
+    $('#authForm').innerHTML=`<form class="af" id="fIn">
+      <label>Email / Login ID<input id="sEmail" type="email" required placeholder="you@example.com" autocomplete="email"></label>
+      <label>Password<input id="sPass" type="password" required autocomplete="current-password"></label>
+      <button type="submit" class="b pr" style="margin:4px 0 0;width:100%">Sign In</button>
+      <p class="hint" style="margin:2px 0 0;text-align:center">Have a Secret PIN? Tap <b>Join with PIN</b> above.</p>
+    </form>`;
+    $('#fIn').onsubmit=async e=>{
+      e.preventDefault();setAuthMsg('');
+      const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Signing in…';
+      try{
+        const {data,error}=await CL.sb.auth.signInWithPassword({email:$('#sEmail').value.trim().toLowerCase(),password:$('#sPass').value});
+        if(error)throw error;
+        await onSignedIn(data.session);
+      }catch(err){setAuthMsg(err.message||'Invalid login details.');btn.disabled=false;btn.textContent='Sign In'}
+    };
+  }else{
+    $('#authForm').innerHTML=`<form class="af" id="fPin">
+      <label>Your Name<input id="pName" required placeholder="e.g. Ramesh (Supervisor)"></label>
+      <label>Admin's Secret PIN<input id="pPin" inputmode="numeric" maxlength="8" required placeholder="Enter 4–8 digit PIN"></label>
+      <details style="font-size:12px;color:var(--mu)"><summary style="cursor:pointer;padding:2px 0">Optional: Save with Email &amp; Password (multi-device)</summary>
+        <div class="af" style="margin-top:8px">
+          <label>Email Address<input id="pEmail" type="email" placeholder="optional@example.com" autocomplete="email"></label>
+          <label>Password (min 6 chars)<input id="pPass" type="password" minlength="6" autocomplete="new-password"></label>
+        </div>
+      </details>
+      <button type="submit" class="b pr" style="margin:4px 0 0;width:100%">Join Team Workspace</button>
+      <p class="hint" style="margin:2px 0 0">Past &amp; ongoing shared projects are view-only. You can create &amp; edit your own projects.</p>
+    </form>`;
+    $('#fPin').onsubmit=async e=>{
+      e.preventDefault();setAuthMsg('');
+      const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Verifying PIN…';
+      try{
+        const name=$('#pName').value.trim(),pin=$('#pPin').value.trim(),email=$('#pEmail')?.value.trim().toLowerCase()||'',password=$('#pPass')?.value||'';
+        const res=await callGateway({action:'join_with_pin',name,pin,email:email||undefined,password:password||undefined});
+        const loginPass=res.mode==='quick'?res.password:password;
+        const {data,error}=await CL.sb.auth.signInWithPassword({email:res.email,password:loginPass});
+        if(error)throw error;
+        await onSignedIn(data.session);
+        if(res.mode==='quick')showQuickRecoveryModal(res.email,res.password,res.displayName);
+      }catch(err){setAuthMsg(err.message);btn.disabled=false;btn.textContent='Join Team Workspace'}
+    };
+  }
+}
+
+async function openAuthModal(){
+  $('#authBg').classList.remove('hide');
+  setAuthMsg('');
+  try{
+    const st=await callGateway({action:'status'});
+    authHasAdmin=!!st.hasAdmin;
+    authTab=authHasAdmin?'signin':'setup';
+  }catch{
+    authHasAdmin=true;authTab='signin';
+    setAuthMsg('Cannot reach cloud server right now. Check internet or click "Use offline".');
+  }
+  renderAuthModal();
+}
+$('#authLocalBtn').onclick=()=>{CL.localMode=true;CL.on=false;$('#authBg').classList.add('hide');setSyncState('local');lockUI();toast('Running offline (local device only)')};
+
+// ---- Boot
+all({localOnly:true});
+(async()=>{
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  }
+  try{
+    if(!window.supabase||!window.supabase.createClient)throw new Error('Supabase SDK not loaded');
+    CL.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+    const {data:{session}}=await CL.sb.auth.getSession();
+    if(session){await onSignedIn(session)}
+    else{await openAuthModal()}
+    CL.ready=true;
+  }catch(e){
+    console.warn('Cloud init failed, falling back to local mode:',e);
+    CL.on=false;CL.ready=true;setSyncState('offline');lockUI();
+  }
+})();
+</script></body></html>
