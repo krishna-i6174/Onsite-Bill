@@ -1,4 +1,4 @@
-const CACHE = 'onsite-bill-v1';
+const CACHE = 'onsite-bill-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
