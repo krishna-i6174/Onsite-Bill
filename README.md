@@ -4,7 +4,7 @@ A fast, responsive, offline-capable billing, measurement, and A4 PDF estimation 
 
 ## Live App
 Once GitHub Pages is enabled, your app is served at:
-`https://krishna-i6174.github.io/Onsite---Bill-Website-/`
+`https://krishna-i6174.github.io/Onsite-Bill/`
 
 ## Features
 - **Exact Feet-Inch Calculator**: Enter `27 4 x 9 0`, `27'4" × 9'0"`, `24+20+10`, or negative Repeat deductions; auto-formats dimensions and detects materials from the Particular master.
