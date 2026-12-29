@@ -77,22 +77,61 @@ h3{margin:14px 0 6px;font-size:15px}.fl th{background:var(--ac);color:#fff;paddi
 #mobbar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
 #ovl{display:none;position:fixed;inset:0;background:#0006;z-index:30}
 #ovl.on{display:block}
-/* Auth & Modal overlays */
-.modal-bg{position:fixed;inset:0;background:#0e1522b8;backdrop-filter:blur(4px);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+/* Auth & Modal overlays — modernized */
+.modal-bg{position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,#1d4ed833,transparent 45%),radial-gradient(circle at 80% 80%,#0ea5e922,transparent 45%),#0b1220cc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .modal-bg.hide{display:none}
-.auth-card{background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:22px;width:100%;max-width:420px;box-shadow:0 16px 48px #0004}
-.auth-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.auth-head img{width:38px;height:38px;border-radius:9px}
-.auth-head h2{margin:0;font-size:19px}.auth-head p{margin:1px 0 0;font-size:12px;color:var(--mu)}
-.atabs{display:flex;gap:4px;background:var(--in);padding:4px;border-radius:8px;margin-bottom:14px;border:1px solid var(--bd)}
-.atabs button{all:unset;cursor:pointer;flex:1;text-align:center;padding:7px 8px;border-radius:6px;font-size:13px;font-weight:600;color:var(--mu)}
-.atabs button.on{background:var(--cd);color:var(--ac);box-shadow:0 1px 3px #0002}
-.af{display:flex;flex-direction:column;gap:10px}
-.aerr{background:#fee2e2;color:#991b1b;border:1px solid #fecaca;border-radius:6px;padding:8px 10px;font-size:12px}
+.auth-card{background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:0;width:100%;max-width:440px;box-shadow:0 24px 64px #0006;overflow:hidden}
+.auth-top{background:linear-gradient(135deg,#1d4ed8,#1e40af);color:#fff;padding:20px 22px 18px;position:relative}
+:root[data-theme=dark] .auth-top{background:linear-gradient(135deg,#1e3a8a,#0f172a);border-bottom:1px solid var(--bd)}
+.auth-head{display:flex;align-items:center;gap:12px}
+.auth-head img{width:42px;height:42px;border-radius:11px;box-shadow:0 4px 12px #0003}
+.auth-head h2{margin:0;font-size:20px;letter-spacing:-.2px;color:#fff}.auth-head p{margin:2px 0 0;font-size:12px;color:#dbeafe}
+.auth-sec-chip{display:inline-flex;align-items:center;gap:5px;margin-top:11px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:#ffffff1f;color:#e0f2fe}
+.auth-body{padding:18px 22px 20px}
+.atabs{display:flex;gap:4px;background:var(--in);padding:4px;border-radius:10px;margin-bottom:14px;border:1px solid var(--bd)}
+.atabs button{all:unset;cursor:pointer;flex:1;text-align:center;padding:8px 8px;border-radius:7px;font-size:13px;font-weight:600;color:var(--mu);transition:background .15s,color .15s}
+.atabs button.on{background:var(--cd);color:var(--ac);box-shadow:0 2px 6px #0001}
+.af{display:flex;flex-direction:column;gap:11px}
+.af label{font-weight:500;color:var(--tx);font-size:12px;gap:4px}
+.af input{border-radius:8px;padding:10px 11px;font-size:14px;transition:border-color .15s,box-shadow .15s}
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap input{padding-right:42px}
+.pw-eye{all:unset;cursor:pointer;position:absolute;right:6px;padding:5px 7px;border-radius:6px;font-size:13px;color:var(--mu);line-height:1}
+.pw-eye:hover{color:var(--ac);background:var(--hd)}
+.pin-input{font-size:22px!important;font-weight:700;letter-spacing:8px;text-align:center;font-variant-numeric:tabular-nums;border:2px solid var(--bd)!important}
+.pin-input:focus{border-color:var(--ac)!important}
+.af-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:8px;flex-wrap:wrap}
+.af-row label{flex-direction:row;align-items:center;gap:6px;font-weight:400;color:var(--mu);cursor:pointer}
+.af-row input[type=checkbox]{width:auto;min-height:auto;margin:0}
+.linkbtn{all:unset;cursor:pointer;color:var(--ac);font-weight:600;font-size:12px}.linkbtn:hover{text-decoration:underline}
+.auth-cta{width:100%;margin:4px 0 0!important;padding:10px 14px!important;border-radius:9px!important;font-weight:600;font-size:14px;background:linear-gradient(135deg,#1d4ed8,#2563eb)!important;color:#fff!important;border:0!important;box-shadow:0 4px 12px #1d4ed840}
+.auth-cta:hover{filter:brightness(1.06)}.auth-cta:disabled{opacity:.6;cursor:wait}
+.auth-foot{border-top:1px solid var(--bd);background:var(--in);padding:10px 22px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mu)}
+.auth-note{font-size:11.5px;color:var(--mu);background:var(--in);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;line-height:1.45}
+.aerr{background:#fee2e2;color:#991b1b;border:1px solid #fecaca;border-radius:8px;padding:9px 11px;font-size:12.5px;line-height:1.4}
 :root[data-theme=dark] .aerr{background:#450a0a;color:#fecaca;border-color:#7f1d1d}
-.aok{background:#dcfce7;color:#166534;border:1px solid #bbf7d0;border-radius:6px;padding:8px 10px;font-size:12px}
+.aok{background:#dcfce7;color:#166534;border:1px solid #bbf7d0;border-radius:8px;padding:9px 11px;font-size:12.5px;line-height:1.4}
 :root[data-theme=dark] .aok{background:#052e16;color:#bbf7d0;border-color:#166534}
+.pin-card-pad{padding:20px 22px}
 .pin-box{font-size:28px;font-weight:800;letter-spacing:6px;text-align:center;background:var(--in);border:2px dashed var(--ac);border-radius:10px;padding:12px;margin:10px 0;color:var(--ac);font-variant-numeric:tabular-nums}
+/* Admin Dashboard */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:13px 14px}
+.kpi .kl{font-size:11.5px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.kpi .kv{font-size:22px;font-weight:800;color:var(--tx);margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .ks{font-size:11.5px;color:var(--mu);margin-top:2px}
+.u-card{background:var(--cd);border:1px solid var(--bd);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.u-head{padding:11px 14px;background:var(--hd);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.u-av{width:34px;height:34px;border-radius:99px;background:var(--ac);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.u-meta{display:flex;align-items:center;gap:10px;min-width:0}
+.u-meta .un{font-weight:700;font-size:14px}.u-meta .us{font-size:11.5px;color:var(--mu)}
+.u-list{padding:0}.u-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-top:1px solid var(--bd);flex-wrap:wrap}
+.u-row:hover{background:var(--in)}
+.u-row .up-name{font-weight:600;font-size:13px}.u-row .up-sub{font-size:11.5px;color:var(--mu)}
+.status-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--in);margin-bottom:8px;flex-wrap:wrap;font-size:12.5px}
+.pill.ok{background:#dcfce7;color:#166534}:root[data-theme=dark] .pill.ok{background:#052e16;color:#86efac}
+.pill.wa{background:#fef3c7;color:#92400e}:root[data-theme=dark] .pill.wa{background:#451a03;color:#fcd34d}
+.pill.pv{background:#fee2e2;color:#991b1b}:root[data-theme=dark] .pill.pv{background:#450a0a;color:#fca5a5}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--cd);padding:9px 14px;border-radius:8px;font-size:13px;z-index:200;box-shadow:0 4px 16px #0004;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:8px}
@@ -132,18 +171,23 @@ h3{margin:14px 0 6px;font-size:15px}.fl th{background:var(--ac);color:#fff;paddi
 <!-- Auth Modal -->
 <div id="authBg" class="modal-bg hide" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="auth-card">
-    <div class="auth-head">
-      <img src="./icon.svg" alt="">
-      <div>
-        <h2 id="authTitle">Contractor Estimator</h2>
-        <p id="authSub">Cloud sync &amp; private team access</p>
+    <div class="auth-top">
+      <div class="auth-head">
+        <img src="./icon.svg" alt="">
+        <div>
+          <h2 id="authTitle">Contractor Estimator</h2>
+          <p id="authSub">Cloud sync &amp; private team access</p>
+        </div>
       </div>
+      <div class="auth-sec-chip">🔒 Encrypted session · Row-Level Security</div>
     </div>
-    <div id="authTabs" class="atabs"></div>
-    <div id="authMsg"></div>
-    <div id="authForm"></div>
-    <div style="text-align:center;margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mu)">
-      <button type="button" class="ibtn" id="authLocalBtn">Use offline (local only)</button>
+    <div class="auth-body">
+      <div id="authTabs" class="atabs"></div>
+      <div id="authMsg"></div>
+      <div id="authForm"></div>
+    </div>
+    <div class="auth-foot">
+      <button type="button" class="ibtn" id="authLocalBtn">Use offline</button>
       <button type="button" class="ibtn" id="authThemeBtn">◐ Theme</button>
     </div>
   </div>
@@ -152,7 +196,7 @@ h3{margin:14px 0 6px;font-size:15px}.fl th{background:var(--ac);color:#fff;paddi
 <!-- Admin Secret PIN / Credentials Modal -->
 <div id="pinBg" class="modal-bg hide" role="dialog" aria-modal="true">
   <div class="auth-card">
-    <div id="pinBody"></div>
+    <div class="pin-card-pad" id="pinBody"></div>
   </div>
 </div>
 
@@ -250,13 +294,17 @@ const matOpts=()=>[...new Set([...S.setup.master.map(x=>x[1]),...snap().rates.ma
 // ---- Cloud & RBAC state
 const CL={
   sb:null, on:false, localMode:false, ready:false,
-  uid:'', name:'', email:'', admin:false,
+  uid:'', name:'', email:'', admin:false, createdAt:'', lastSignInAt:'', admSearch:'',
   syncState:'local', // local | syncing | synced | offline | error
   names:{}, members:[], pinInfo:null,
   last:{}, setupStr:'', setupSeen:false, timer:null, setupTimer:null, ch:null
 };
+const fmtDT=iso=>{if(!iso)return '—';try{return new Date(iso).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}catch{return String(iso)}};
+const projGrandTotal=q=>{try{const cm=compute(q),rOf=m=>((q.snap&&q.snap.rates)||[]).find(x=>x[0]===m)?.[1]||0;
+  const sub=cm.mats.reduce((s,m)=>s+cm.tot[m]*(q.rates?.[m]??rOf(m)),0)+(q.extras||[]).reduce((s,x)=>s+((+x.qty&&+x.rate)?(+x.qty*+x.rate):(+x.amt||0)),0);
+  return sub*(1-(+q.discount||0)/100)}catch{return 0}};
 const isEd=p=>!CL.on||CL.admin||(p&&p.owner===CL.uid);
-const roleRO=()=>CL.on&&(S.tab==='st'?!CL.admin:!isEd(P()));
+const roleRO=()=>CL.on&&(S.tab==='adm'?!CL.admin:S.tab==='st'?!CL.admin:!isEd(P()));
 const blankP=p=>p.name==='New project'&&!p.client&&!p.address&&p.secs.every(s=>s.rows.every(r=>!(r.room+r.part+r.dim+r.rep).trim()));
 
 // ---- Mobile drawer helpers
@@ -270,9 +318,9 @@ function renderCloudBar(){
   const statusTxt=CL.syncState==='synced'?'Synced live':CL.syncState==='syncing'?'Saving…':CL.syncState==='offline'?'Offline (saved locally)':CL.syncState==='error'?'Sync error — retrying':'Local mode';
   const rolePill=CL.on?(CL.admin?'<span class="pill adm">Admin</span>':'<span class="pill">Member</span>'):'<span class="pill">Offline</span>';
   const ro=roleRO();
-  const roTxt=CL.on&&ro?(S.tab==='st'?' · Setup is Admin-only':' · View only'):'';
+  const roTxt=CL.on&&ro?(S.tab==='st'||S.tab==='adm'?' · Admin only':' · View only'):'';
   $('#cl').innerHTML=`<span class="dot ${dotCls}"></span><span><b>${statusTxt}</b>${CL.on&&CL.name?' · '+esc(CL.name):''}${roTxt}</span>${rolePill}<span class="sp"></span>`+
-    (CL.on&&CL.admin?`<button type="button" class="ibtn" data-act="pinmodal">🔑 Team PIN</button>`:'')+
+    (CL.on&&CL.admin?`<button type="button" class="ibtn" data-tab="adm">🛡 Admin</button><button type="button" class="ibtn" data-act="pinmodal">🔑 Team PIN</button>`:'')+
     `<button type="button" class="ibtn" data-act="theme" title="Light / Dark theme">◐</button>`+
     (CL.on?`<button type="button" class="ibtn" data-act="logout">Sign out</button>`:`<button type="button" class="ibtn" data-act="openauth">Cloud sign in</button>`);
 }
@@ -288,17 +336,18 @@ function side(){
     (list.length?list.map(({x,i})=>{
       const ownLbl=CL.on&&x.owner&&x.owner!==CL.uid&&CL.names[x.owner]?CL.names[x.owner]:'';
       const badge=x.is_private?'🔒':(CL.on&&!isEd(x)?'👁':'');
-      return `<button class="pj ${x.id===p.id&&S.tab!=='st'?'on':''}" data-pj="${esc(x.id)}" title="${esc(x.name)}${ownLbl?' — '+esc(ownLbl):''}${x.is_private?' (Private — Admin only)':''}"><span class="pn">P${i+1}: ${esc(x.name)}</span>${badge?`<span class="bg">${badge}</span>`:''}</button>`;
+      return `<button class="pj ${x.id===p.id&&S.tab!=='st'&&S.tab!=='adm'?'on':''}" data-pj="${esc(x.id)}" title="${esc(x.name)}${ownLbl?' — '+esc(ownLbl):''}${x.is_private?' (Private — Admin only)':''}"><span class="pn">P${i+1}: ${esc(x.name)}</span>${badge?`<span class="bg">${badge}</span>`:''}</button>`;
     }).join(''):`<div class="hint" style="padding:4px">No matching projects.</div>`)+
     `</div>`+
     `<button class="pj add" data-act="newp">＋ New project</button>`+
+    (CL.on&&CL.admin?`<button class="pj ${S.tab==='adm'?'on':''}" data-tab="adm">🛡 Admin Dashboard</button>`:'')+
     `<button class="pj ${S.tab==='st'?'on':''}" data-tab="st">Setup: rates &amp; master</button>`;
-  const mb=$('#mobTitle');if(mb)mb.textContent=S.tab==='st'?'Setup: rates & master':(p.name||'Contractor Estimator');
+  const mb=$('#mobTitle');if(mb)mb.textContent=S.tab==='adm'?'Admin Dashboard':S.tab==='st'?'Setup: rates & master':(p.name||'Contractor Estimator');
 }
 
 function hd(){
   const p=P();
-  if(S.tab==='st'){$('#hd').innerHTML='';return}
+  if(S.tab==='st'||S.tab==='adm'){$('#hd').innerHTML='';return}
   const visToggle=CL.on&&CL.admin?
     `<div class="vis-row"><span class="hint" style="margin:0">Visibility:</span>`+
     `<button type="button" class="ibtn" data-act="togglevis">${p.is_private?'🔒 Private (Only Admin sees this)':'🌐 Shared (View-only for Team PIN users)'}</button>`+
@@ -309,7 +358,7 @@ function hd(){
 }
 
 function tabs(){
-  $('#tabs').innerHTML=S.tab==='st'?'':[['m','Measurement'],['s','Summary'],['f','Final bill'],['pv','A4 preview']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')+'<span class="sp"></span><button class="b" data-act="delp" style="margin:0">Delete project</button>';
+  $('#tabs').innerHTML=(S.tab==='st'||S.tab==='adm')?'':[['m','Measurement'],['s','Summary'],['f','Final bill'],['pv','A4 preview']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')+'<span class="sp"></span><button class="b" data-act="delp" style="margin:0">Delete project</button>';
 }
 
 const rowM=(r,i)=>`<tr data-i="${i}"><td><input data-f="room" list="dr" value="${esc(r.room)}"></td><td><input data-f="part" list="dp" value="${esc(r.part)}"></td><td><input data-f="dim" placeholder="27'4&quot; × 9'0&quot;" value="${esc(r.dim)}"></td><td><input data-f="rep" class="c" inputmode="decimal" value="${esc(r.rep)}"></td><td class="ar"></td><td class="mt"></td><td class="rb"><button data-del="${i}" title="Delete row">✕</button><button data-ins="${i}" title="Insert row below">＋</button></td></tr>`;
@@ -369,16 +418,167 @@ function sheets(){const p=P(),co=S.setup.co,b=bill(),e=esc;let n=0;
  const rt=`<section class="sheet" data-s="r"><div class="mob">Mob: ${e(co.mob)}</div><h2 class="cn">${e(co.name)}</h2><div class="tag">${e(co.tag)}</div><div class="desc">${e(co.desc)}</div><div class="ad">${e(co.addr)}</div><div class="to" style="margin-bottom:22px"><div></div><b>${dmy(S.setup.rdate)}</b></div><div class="sub">Sub: ${e(co.sub)}</div><table><thead><tr><th style="width:10%">Sr No.</th><th>Particulars</th><th style="width:16%">Rate</th><th style="width:16%">Per</th></tr></thead><tbody>${tab().rates.map((r,i)=>`<tr><td align="center"><b>${i+1}</b></td><td><b>${e(r[0])}</b></td>${+r[1]?`<td align="right">${fm(r[1])}</td><td align="center">${e(r[2]||'')}</td>`:`<td colspan="2" align="center">${e(r[2]||'')}</td>`}</tr>`).join('')}</tbody></table><p class="note">Note: ${e(co.note)}</p><div class="sg"><span>Thanking you,</span><div>Yours faithfully<br>${e(co.name)}<br><br><br>${e(co.sign)}</div></div></section>`;
  $('#sheets').innerHTML=bt+st+mt+rt;document.querySelectorAll('#sheets .sheet').forEach(s=>{const r=s.dataset.s==='r',on=S.tab==='st';s.style.display=(r===on)&&(r||S.pr[s.dataset.s])?'':'none'})}
 
+// ---- Admin Dashboard Page
+function bodyAdm(){
+  if(!CL.on||!CL.admin){$('#body').innerHTML='<div class="card"><h3>Admin Dashboard</h3><p class="hint">This page is restricted to the Admin account.</p></div>';return}
+  const now=Date.now(),wk=7*864e5;
+  const totalProjs=S.projects.length;
+  const privCount=S.projects.filter(x=>x.is_private).length;
+  const sharedCount=totalProjs-privCount;
+  const totalVal=S.projects.reduce((s,q)=>s+projGrandTotal(q),0);
+  const activeWk=S.projects.filter(q=>q.updatedAt&&(now-new Date(q.updatedAt).getTime())<=wk).length;
+  const members=CL.members.length?CL.members:[{id:CL.uid,display_name:CL.name||'Admin',role:'admin',created_at:CL.createdAt}];
+  const aq=(CL.admSearch||'').trim().toLowerCase();
+
+  // Build project buckets by owner
+  const byOwner=new Map();
+  members.forEach(m=>byOwner.set(m.id,[]));
+  S.projects.forEach(q=>{
+    const key=q.owner||CL.uid;
+    if(!byOwner.has(key))byOwner.set(key,[]);
+    byOwner.get(key).push(q);
+  });
+
+  const userCards=members.filter(m=>{
+    if(!aq)return true;
+    const ps=byOwner.get(m.id)||[];
+    return m.display_name.toLowerCase().includes(aq)||m.role.toLowerCase().includes(aq)||ps.some(q=>[q.name,q.client,q.address].some(v=>String(v||'').toLowerCase().includes(aq)));
+  }).map(m=>{
+    const ps=(byOwner.get(m.id)||[]).slice().sort((a,b)=>String(b.updatedAt||b.date||'').localeCompare(String(a.updatedAt||a.date||'')));
+    const pFiltered=aq?ps.filter(q=>m.display_name.toLowerCase().includes(aq)||[q.name,q.client,q.address].some(v=>String(v||'').toLowerCase().includes(aq))):ps;
+    const sumVal=ps.reduce((s,q)=>s+projGrandTotal(q),0);
+    const ini=(m.display_name||'?').trim().slice(0,2).toUpperCase();
+    return `<div class="u-card">
+      <div class="u-head">
+        <div class="u-meta">
+          <div class="u-av" style="${m.role==='admin'?'':'background:#475569'}">${esc(ini)}</div>
+          <div>
+            <div class="un">${esc(m.display_name)} <span class="pill ${m.role==='admin'?'adm':''}" style="margin-left:4px">${m.role==='admin'?'Admin':'Member'}</span></div>
+            <div class="us">Joined: ${esc(fmtDT(m.created_at))} · Projects: <b>${ps.length}</b> · Total: <b>₹${f2(sumVal)}</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="u-list">
+        ${pFiltered.length?pFiltered.map(q=>`
+          <div class="u-row">
+            <div style="min-width:0;flex:1">
+              <div class="up-name">${esc(q.name)} <span class="pill ${q.is_private?'pv':'ok'}" style="margin-left:4px">${q.is_private?'🔒 Private':'🌐 Shared'}</span></div>
+              <div class="up-sub">${q.client?esc(q.client)+' · ':''}${q.address?esc(q.address)+' · ':''}Bill date: ${esc(dmy(q.date)||'—')} · Updated: ${esc(fmtDT(q.updatedAt))}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <b style="font-variant-numeric:tabular-nums;font-size:13px">₹${f2(projGrandTotal(q))}</b>
+              <button type="button" class="ibtn" data-openpj="${esc(q.id)}">Open →</button>
+            </div>
+          </div>`).join(''):`<div class="u-row"><span class="up-sub">No projects created yet.</span></div>`}
+      </div>
+    </div>`;
+  }).join('');
+
+  $('#body').innerHTML=`
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      <div><h3 style="margin:0;font-size:18px">🛡 Admin Dashboard</h3><p class="hint" style="margin:2px 0 0">Personal profile, team roster, projects by user, and security status.</p></div>
+      <div class="bar" style="margin:0">
+        <button type="button" class="b" data-act="refreshadm" style="margin:0">↻ Refresh</button>
+        <button type="button" class="b pr" data-act="pinmodal" style="margin:0">🔑 Manage PIN</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kl">Team Members</div><div class="kv">${members.length}</div><div class="ks">1 Admin · ${Math.max(0,members.length-1)} joined via PIN</div></div>
+      <div class="kpi"><div class="kl">Total Projects</div><div class="kv">${totalProjs}</div><div class="ks">${sharedCount} Shared · ${privCount} Private</div></div>
+      <div class="kpi"><div class="kl">Estimated Total</div><div class="kv">₹${f2(totalVal)}</div><div class="ks">Across all visible projects</div></div>
+      <div class="kpi"><div class="kl">Active (7 days)</div><div class="kv">${activeWk}</div><div class="ks">Updated this week</div></div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h3>My Personal Details</h3>
+        <div class="af">
+          <label>Display Name<input id="admNameInp" value="${esc(CL.name)}" placeholder="Your name"></label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="b pr" id="saveAdmName" style="margin:0">Save Name</button>
+            <button type="button" class="ibtn" data-act="copyuid">Copy Account ID</button>
+          </div>
+          <div class="auth-note">
+            <b>Email:</b> ${esc(CL.email||'—')}<br>
+            <b>Role:</b> Admin (full control)<br>
+            <b>Account Created:</b> ${esc(fmtDT(CL.createdAt))}<br>
+            <b>Last Sign-In:</b> ${esc(fmtDT(CL.lastSignInAt))}
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Change My Password</h3>
+        <form class="af" id="admPwForm">
+          <label>New Password (min 6 characters)<div class="pw-wrap"><input id="admNewPw" type="password" minlength="6" required placeholder="Enter new password"><button type="button" class="pw-eye" data-eye="admNewPw" aria-label="Show password">👁</button></div></label>
+          <label>Confirm New Password<div class="pw-wrap"><input id="admNewPw2" type="password" minlength="6" required placeholder="Repeat new password"><button type="button" class="pw-eye" data-eye="admNewPw2" aria-label="Show password">👁</button></div></label>
+          <div id="admPwMsg"></div>
+          <button type="submit" class="b pr" style="margin:0">Update Password</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <h3 style="margin:0">People &amp; Their Projects (${members.length})</h3>
+        <input id="admSearch" type="search" style="max-width:260px" placeholder="Filter by person or project…" value="${esc(CL.admSearch||'')}">
+      </div>
+      ${userCards||'<p class="hint">No matching users or projects.</p>'}
+    </div>
+
+    <div class="card">
+      <h3>Security &amp; Login Alerts</h3>
+      <div class="status-row"><span><b>Database Security (Supabase RLS + Bcrypt PIN)</b><br><span class="hint" style="margin:0">Private projects hidden server-side; PIN hashed with bcrypt + rate limited.</span></span><span class="pill ok">Active</span></div>
+      <div class="status-row"><span><b>Forgot Password Reset Email</b><br><span class="hint" style="margin:0">Uses Supabase Auth recovery links returning straight back to this app.</span></span><span class="pill ok">Active</span></div>
+      <div class="status-row"><span><b>Cloudflare Turnstile Security Barrier</b><br><span class="hint" style="margin:0">Pending your Cloudflare Turnstile Sitekey &amp; Secret Key (cannot verify server-side without them).</span></span><span class="pill wa">Setup needed</span></div>
+      <div class="status-row"><span><b>Email Alert on Every Login</b><br><span class="hint" style="margin:0">Pending a free Resend API key (3,000 emails/mo free) on the Supabase Edge Function.</span></span><span class="pill wa">Setup needed</span></div>
+      <div class="bar">
+        <button type="button" class="b" data-act="pinmodal" style="margin:0">🔑 Rotate Secret PIN</button>
+        <button type="button" class="b" data-act="copyinvite" style="margin:0">📋 Copy App Link</button>
+        <button type="button" class="b" data-act="exportjson" style="margin:0">⬇ Export JSON Backup</button>
+      </div>
+    </div>
+  `;
+
+  // Wire dashboard forms
+  $('#saveAdmName').onclick=async()=>{
+    const nv=($('#admNameInp').value||'').trim();
+    if(!nv){toast('Name cannot be empty');return}
+    $('#saveAdmName').disabled=true;
+    const {error}=await CL.sb.from('profiles').update({display_name:nv}).eq('id',CL.uid);
+    $('#saveAdmName').disabled=false;
+    if(error){toast('Failed: '+error.message);return}
+    CL.name=nv;CL.names[CL.uid]=nv;
+    const me=CL.members.find(x=>x.id===CL.uid);if(me)me.display_name=nv;
+    side();renderCloudBar();bodyAdm();toast('Display name updated!');
+  };
+  $('#admPwForm').onsubmit=async e=>{
+    e.preventDefault();
+    const p1=$('#admNewPw').value,p2=$('#admNewPw2').value;
+    if(p1!==p2){$('#admPwMsg').innerHTML='<div class="aerr">Passwords do not match.</div>';return}
+    const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Updating…';
+    const {error}=await CL.sb.auth.updateUser({password:p1});
+    btn.disabled=false;btn.textContent='Update Password';
+    if(error){$('#admPwMsg').innerHTML=`<div class="aerr">${esc(error.message)}</div>`;return}
+    $('#admPwMsg').innerHTML='<div class="aok">Password updated! Use this new password next time you sign in.</div>';
+    $('#admNewPw').value='';$('#admNewPw2').value='';
+  };
+  $('#admSearch').oninput=e=>{
+    CL.admSearch=e.target.value;const pos=e.target.selectionStart;bodyAdm();
+    const inp=$('#admSearch');if(inp){inp.focus();try{inp.setSelectionRange(pos,pos)}catch{}}
+  };
+}
+
 function lockUI(){
   renderCloudBar();
   const ro=roleRO();
-  if(!CL.on)return;
+  if(!CL.on||S.tab==='adm')return;
   document.querySelectorAll('#body input:not([data-pr]):not(#impFile),#body select,#body textarea,#body button:not([data-act=print]):not([data-act=gotoPv]):not([data-act=csvm]):not([data-act=csvb]):not([data-act=wabill]):not([data-act=exportjson]):not([data-act=pinmodal]):not([data-act=copyinvite]),#hd input,#hd select,#tabs [data-act=delp]').forEach(e=>{
     if(e.disabled!==ro)e.disabled=ro;
   });
 }
 
-function all(opts={}){calc();document.body.dataset.view=S.tab;side();hd();tabs();({m:bodyM,s:bodyS,f:bodyF,pv:bodyPv,st:bodySt})[S.tab]();sheets();lockUI();if(!opts.skipSave)save(opts)}
+function all(opts={}){if(S.tab==='adm'&&(!CL.on||!CL.admin))S.tab='m';calc();document.body.dataset.view=S.tab;side();hd();tabs();({m:bodyM,s:bodyS,f:bodyF,pv:bodyPv,st:bodySt,adm:bodyAdm})[S.tab]();sheets();lockUI();if(!opts.skipSave)save(opts)}
 
 // ---- CSV / WhatsApp / JSON Backup helpers
 const dlFile=(content,name,type='text/plain;charset=utf-8')=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
@@ -492,6 +692,10 @@ document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches
 
 // ---- click delegation
 document.onclick=e=>{
+  const eye=e.target.closest('[data-eye]');
+  if(eye){const inp=document.getElementById(eye.dataset.eye);if(inp){const show=inp.type==='password';inp.type=show?'text':'password';eye.textContent=show?'🙈':'👁'}return}
+  const op=e.target.closest('[data-openpj]');
+  if(op){S.cur=op.dataset.openpj;S.tab='m';closeDrawer();all({localOnly:true});return}
   const b=e.target.closest('[data-pj],[data-tab],[data-act],[data-del],[data-ins],[data-delx],[data-delmk],[data-delrk],[data-delsec]');if(!b)return;
   const d=b.dataset,p=P();
   if(d.act==='closedrawer'){closeDrawer();return}
@@ -505,9 +709,11 @@ document.onclick=e=>{
   if(d.act==='importjson'){const f=$('#impFile');if(f)f.click();return}
   if(d.act==='pinmodal'){openPinModal();return}
   if(d.act==='copyinvite'){copyText(location.href.split('#')[0].split('?')[0],'App link copied!');return}
+  if(d.act==='copyuid'){copyText(CL.uid,'Account ID copied!');return}
+  if(d.act==='refreshadm'){loadCloudData().then(()=>toast('Dashboard refreshed'));return}
   if(d.act==='openauth'){openAuthModal();return}
   if(d.act==='logout'){doSignOut();return}
-  if(d.pj){S.cur=d.pj;if(S.tab==='st')S.tab='m';closeDrawer();all({localOnly:true});return}
+  if(d.pj){S.cur=d.pj;if(S.tab==='st'||S.tab==='adm')S.tab='m';closeDrawer();all({localOnly:true});return}
   if(d.tab){S.tab=d.tab;closeDrawer();all({localOnly:true});return}
   if(d.act==='newp'){
     if(CL.on&&!CL.uid)return;
@@ -620,7 +826,7 @@ async function deleteProjectCloud(p){
 
 function applyRemoteProject(row){
   if(!row||!row.data)return;
-  const r={...row.data,id:row.id,owner:row.owner_id,is_private:!!row.is_private,name:row.name||row.data.name||'New project'};
+  const r={...row.data,id:row.id,owner:row.owner_id,is_private:!!row.is_private,name:row.name||row.data.name||'New project',createdAt:row.created_at||row.data.createdAt||'',updatedAt:row.updated_at||row.data.updatedAt||''};
   if(!r.secs)r.secs=[newSec('','',blanks(12))];
   if(!r.snap)r.snap=snapOf(S.setup.defTable);
   const j=JSON.stringify(r);
@@ -695,13 +901,13 @@ async function loadCloudData(){
   }
 
   // Projects (RLS automatically filters out Admin private projects for members!)
-  const {data:projRows,error:projErr}=await CL.sb.from('projects').select('id,owner_id,name,is_private,data,updated_at').order('updated_at',{ascending:true});
+  const {data:projRows,error:projErr}=await CL.sb.from('projects').select('id,owner_id,name,is_private,data,created_at,updated_at').order('updated_at',{ascending:true});
   if(projErr){console.error('Load projects error:',projErr);setSyncState('error');return}
 
   const localUnsynced=CL.admin?S.projects.filter(p=>!p.owner&&!blankP(p)):[];
   const remoteMap=new Map();
   (projRows||[]).forEach(row=>{
-    const r={...row.data,id:row.id,owner:row.owner_id,is_private:!!row.is_private,name:row.name||row.data.name||'New project'};
+    const r={...row.data,id:row.id,owner:row.owner_id,is_private:!!row.is_private,name:row.name||row.data.name||'New project',createdAt:row.created_at||'',updatedAt:row.updated_at||''};
     if(!r.secs)r.secs=[newSec('','',blanks(12))];
     if(!r.snap)r.snap=snapOf(S.setup.defTable);
     remoteMap.set(r.id,r);
@@ -746,6 +952,7 @@ function subscribeRealtime(){
 
 async function onSignedIn(session){
   CL.on=true;CL.localMode=false;CL.uid=session.user.id;CL.email=session.user.email||'';
+  CL.createdAt=session.user.created_at||'';CL.lastSignInAt=session.user.last_sign_in_at||'';
   $('#authBg').classList.add('hide');
   await loadCloudData();
 }
@@ -754,7 +961,7 @@ async function doSignOut(){
   if(dirtyIds.size>0&&!confirm('Some edits have not finished syncing yet. Sign out anyway?'))return;
   if(CL.ch){CL.sb.removeChannel(CL.ch);CL.ch=null}
   await CL.sb.auth.signOut().catch(()=>{});
-  CL.on=false;CL.uid='';CL.name='';CL.email='';CL.admin=false;CL.last={};CL.setupSeen=false;CL.setupStr='';CL.members=[];
+  CL.on=false;CL.uid='';CL.name='';CL.email='';CL.admin=false;CL.createdAt='';CL.lastSignInAt='';CL.last={};CL.setupSeen=false;CL.setupStr='';CL.members=[];
   dirtyIds.clear();saveDirty();
   // Reset local view cleanly without deleting any cloud data
   S={projects:[newP()],tab:'m',setup:normalizeSetup(JSON.parse(JSON.stringify(SETUP))),pr:{b:1,s:1,m:1}};
@@ -823,94 +1030,177 @@ function showQuickRecoveryModal(email,password,name){
   $('#pinBg').classList.remove('hide');
 }
 
-// ---- Auth Modal
-let authHasAdmin=true,authTab='signin';
+// ---- Modernized Auth Modal (Sign In, Team PIN, Forgot Password, Password Reset, Setup)
+const LAST_EMAIL_KEY='ce_last_email', LAST_NAME_KEY='ce_last_member';
+let authHasAdmin=true, authTab='signin';
 function setAuthMsg(msg,type='err'){
-  $('#authMsg').innerHTML=msg?`<div class="${type==='ok'?'aok':'aerr'}" style="margin-bottom:10px">${esc(msg)}</div>`:'';
+  $('#authMsg').innerHTML=msg?`<div class="${type==='ok'?'aok':'aerr'}" style="margin-bottom:12px">${esc(msg)}</div>`:'';
 }
 function renderAuthModal(){
-  const tabsHtml=authHasAdmin
-    ?`<button type="button" class="${authTab==='signin'?'on':''}" data-at="signin">Sign In</button><button type="button" class="${authTab==='pin'?'on':''}" data-at="pin">Join with PIN</button>`
-    :`<button type="button" class="on" data-at="setup">First-Time Admin Setup</button>`;
-  $('#authTabs').innerHTML=tabsHtml;
+  const showTabs=authHasAdmin && authTab!=='forgot' && authTab!=='recovery';
+  $('#authTabs').style.display=showTabs?'flex':'none';
+  if(!authHasAdmin){
+    $('#authTabs').style.display='flex';
+    $('#authTabs').innerHTML=`<button type="button" class="on" data-at="setup">First-Time Admin Setup</button>`;
+  }else if(showTabs){
+    $('#authTabs').innerHTML=`<button type="button" class="${authTab==='signin'?'on':''}" data-at="signin">👤 Sign In</button><button type="button" class="${authTab==='pin'?'on':''}" data-at="pin">🔑 Team PIN</button>`;
+  }
   $('#authTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{authTab=b.dataset.at;setAuthMsg('');renderAuthModal()});
-  $('#authSub').textContent=authHasAdmin?'Private cloud sync across all your devices':'No Admin yet — first user becomes Admin & gets a Secret PIN';
+
+  $('#authSub').textContent=!authHasAdmin
+    ?'No Admin yet — first user becomes Admin & gets a Secret PIN'
+    :authTab==='forgot'?'Reset your password via email'
+    :authTab==='recovery'?'Create a new secure password for your account'
+    :authTab==='pin'?'Fast daily access for site team & supervisors'
+    :'Admin & registered accounts · live cloud sync';
 
   if(!authHasAdmin||authTab==='setup'){
     $('#authForm').innerHTML=`<form class="af" id="fSetup">
-      <label>Your Name<input id="aName" required placeholder="e.g. Krishna Gupta"></label>
+      <label>Your Name<input id="aName" required placeholder="e.g. Krishna Gupta" autocomplete="name"></label>
       <label>Email Address<input id="aEmail" type="email" required placeholder="you@example.com" autocomplete="email"></label>
-      <label>Password (min 6 chars)<input id="aPass" type="password" required minlength="6" autocomplete="new-password"></label>
-      <label>Secret PIN for Team (4–8 digits, optional)<input id="aPin" inputmode="numeric" maxlength="8" placeholder="Leave blank to auto-generate"></label>
-      <button type="submit" class="b pr" style="margin:4px 0 0;width:100%">Create Admin Account &amp; Get Secret PIN</button>
+      <label>Password (min 6 characters)<div class="pw-wrap"><input id="aPass" type="password" required minlength="6" placeholder="Choose a strong password" autocomplete="new-password"><button type="button" class="pw-eye" data-eye="aPass" aria-label="Show password">👁</button></div></label>
+      <label>Secret PIN for Team (4–8 digits, optional)<input id="aPin" class="pin-input" inputmode="numeric" maxlength="8" placeholder="••••••"></label>
+      <button type="submit" class="b auth-cta">Create Admin Account &amp; Get Secret PIN</button>
     </form>`;
     $('#fSetup').onsubmit=async e=>{
       e.preventDefault();setAuthMsg('');
-      const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Creating Admin…';
+      const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Creating Admin…';
       try{
         const name=$('#aName').value.trim(),email=$('#aEmail').value.trim().toLowerCase(),password=$('#aPass').value,customPin=$('#aPin').value.trim();
         const res=await callGateway({action:'setup_admin',name,email,password,customPin:customPin||undefined});
         const {data,error}=await CL.sb.auth.signInWithPassword({email:res.email,password});
         if(error)throw error;
+        localStorage.setItem(LAST_EMAIL_KEY,res.email);
         authHasAdmin=true;
         await onSignedIn(data.session);
         showSecretPinOnce(res.pin,true);
       }catch(err){setAuthMsg(err.message);btn.disabled=false;btn.textContent='Create Admin Account & Get Secret PIN'}
     };
-  }else if(authTab==='signin'){
-    $('#authForm').innerHTML=`<form class="af" id="fIn">
-      <label>Email / Login ID<input id="sEmail" type="email" required placeholder="you@example.com" autocomplete="email"></label>
-      <label>Password<input id="sPass" type="password" required autocomplete="current-password"></label>
-      <button type="submit" class="b pr" style="margin:4px 0 0;width:100%">Sign In</button>
-      <p class="hint" style="margin:2px 0 0;text-align:center">Have a Secret PIN? Tap <b>Join with PIN</b> above.</p>
+  }else if(authTab==='forgot'){
+    const preEmail=localStorage.getItem(LAST_EMAIL_KEY)||'';
+    $('#authForm').innerHTML=`<form class="af" id="fForgot">
+      <div class="auth-note">Enter your registered email address (e.g. your Admin email). We will send you a password reset link that brings you straight back here.</div>
+      <label>Email Address<input id="fgEmail" type="email" required value="${esc(preEmail)}" placeholder="aim0507.d@gmail.com" autocomplete="email"></label>
+      <button type="submit" class="b auth-cta">Send Reset Link</button>
+      <div style="text-align:center;margin-top:4px"><button type="button" class="linkbtn" id="backToSignIn">← Back to Sign In</button></div>
     </form>`;
+    $('#backToSignIn').onclick=()=>{authTab='signin';setAuthMsg('');renderAuthModal()};
+    $('#fForgot').onsubmit=async e=>{
+      e.preventDefault();setAuthMsg('');
+      const email=$('#fgEmail').value.trim().toLowerCase();
+      const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending link…';
+      try{
+        const redirectTo=location.href.split('#')[0].split('?')[0];
+        const {error}=await CL.sb.auth.resetPasswordForEmail(email,{redirectTo});
+        if(error)throw error;
+        localStorage.setItem(LAST_EMAIL_KEY,email);
+        setAuthMsg('Password reset link sent to '+email+'! Check your Inbox (and Spam folder), then click the link to set a new password.','ok');
+        btn.textContent='Resend Reset Link';btn.disabled=false;
+      }catch(err){
+        setAuthMsg((err.message||'Could not send reset email.')+' (If rate-limited on Supabase free SMTP, wait a few minutes and try again.)');
+        btn.disabled=false;btn.textContent='Send Reset Link';
+      }
+    };
+  }else if(authTab==='recovery'){
+    $('#authForm').innerHTML=`<form class="af" id="fRec">
+      <div class="auth-note">Your reset link is verified! Choose a new password below (minimum 6 characters).</div>
+      <label>New Password<div class="pw-wrap"><input id="rcPw1" type="password" required minlength="6" placeholder="Enter new password" autocomplete="new-password"><button type="button" class="pw-eye" data-eye="rcPw1" aria-label="Show password">👁</button></div></label>
+      <label>Confirm New Password<div class="pw-wrap"><input id="rcPw2" type="password" required minlength="6" placeholder="Re-enter new password" autocomplete="new-password"><button type="button" class="pw-eye" data-eye="rcPw2" aria-label="Show password">👁</button></div></label>
+      <button type="submit" class="b auth-cta">Save New Password &amp; Sign In</button>
+    </form>`;
+    $('#fRec').onsubmit=async e=>{
+      e.preventDefault();setAuthMsg('');
+      const p1=$('#rcPw1').value,p2=$('#rcPw2').value;
+      if(p1!==p2){setAuthMsg('Passwords do not match. Please re-type carefully.');return}
+      const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Saving password…';
+      try{
+        const {data,error}=await CL.sb.auth.updateUser({password:p1});
+        if(error)throw error;
+        toast('Password updated successfully!');
+        const {data:{session}}=await CL.sb.auth.getSession();
+        if(session){await onSignedIn(session)}
+        else{authTab='signin';renderAuthModal();setAuthMsg('Password updated! Please sign in with your new password.','ok')}
+      }catch(err){setAuthMsg(err.message||'Could not update password.');btn.disabled=false;btn.textContent='Save New Password & Sign In'}
+    };
+  }else if(authTab==='signin'){
+    const preEmail=localStorage.getItem(LAST_EMAIL_KEY)||'';
+    $('#authForm').innerHTML=`<form class="af" id="fIn">
+      <label>Email / Login ID<input id="sEmail" type="email" required value="${esc(preEmail)}" placeholder="you@example.com" autocomplete="email"></label>
+      <label>Password<div class="pw-wrap"><input id="sPass" type="password" required placeholder="Enter your password" autocomplete="current-password"><button type="button" class="pw-eye" data-eye="sPass" aria-label="Show password">👁</button></div></label>
+      <div class="af-row">
+        <label><input type="checkbox" id="remEmail" ${preEmail?'checked':''}> Remember email</label>
+        <button type="button" class="linkbtn" id="forgotBtn">Forgot password?</button>
+      </div>
+      <button type="submit" class="b auth-cta">Sign In</button>
+      <div class="auth-note" style="text-align:center">New team member? Switch to <b>🔑 Team PIN</b> above.</div>
+    </form>`;
+    $('#forgotBtn').onclick=()=>{authTab='forgot';setAuthMsg('');renderAuthModal()};
     $('#fIn').onsubmit=async e=>{
       e.preventDefault();setAuthMsg('');
-      const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Signing in…';
+      const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Signing in…';
+      const email=$('#sEmail').value.trim().toLowerCase(), password=$('#sPass').value;
       try{
-        const {data,error}=await CL.sb.auth.signInWithPassword({email:$('#sEmail').value.trim().toLowerCase(),password:$('#sPass').value});
+        const {data,error}=await CL.sb.auth.signInWithPassword({email,password});
         if(error)throw error;
+        if($('#remEmail').checked)localStorage.setItem(LAST_EMAIL_KEY,email);
+        else localStorage.removeItem(LAST_EMAIL_KEY);
         await onSignedIn(data.session);
-      }catch(err){setAuthMsg(err.message||'Invalid login details.');btn.disabled=false;btn.textContent='Sign In'}
+      }catch(err){
+        const m=String(err.message||'');
+        if(/invalid login credentials/i.test(m)){
+          setAuthMsg('Email or password did not match. Tap 👁 to double-check your password (check Caps Lock / extra spaces), or click "Forgot password?" below to reset it.');
+        }else{
+          setAuthMsg(m||'Sign in failed.');
+        }
+        btn.disabled=false;btn.textContent='Sign In';
+      }
     };
   }else{
+    const preName=localStorage.getItem(LAST_NAME_KEY)||'';
     $('#authForm').innerHTML=`<form class="af" id="fPin">
-      <label>Your Name<input id="pName" required placeholder="e.g. Ramesh (Supervisor)"></label>
-      <label>Admin's Secret PIN<input id="pPin" inputmode="numeric" maxlength="8" required placeholder="Enter 4–8 digit PIN"></label>
-      <details style="font-size:12px;color:var(--mu)"><summary style="cursor:pointer;padding:2px 0">Optional: Save with Email &amp; Password (multi-device)</summary>
-        <div class="af" style="margin-top:8px">
-          <label>Email Address<input id="pEmail" type="email" placeholder="optional@example.com" autocomplete="email"></label>
-          <label>Password (min 6 chars)<input id="pPass" type="password" minlength="6" autocomplete="new-password"></label>
+      <label>Your Name<input id="pName" required value="${esc(preName)}" placeholder="e.g. Ramesh (Supervisor)" autocomplete="name"></label>
+      <label>Admin's Secret PIN<input id="pPin" class="pin-input" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" required placeholder="••••••" autocomplete="one-time-code"></label>
+      <details style="font-size:12px;color:var(--mu);background:var(--in);border:1px solid var(--bd);border-radius:8px;padding:8px 10px" open>
+        <summary style="cursor:pointer;font-weight:600;color:var(--tx)">Recommended: Save your personal Email &amp; Password</summary>
+        <p class="hint" style="margin:4px 0 8px">Lets you sign back in anytime on any phone and keep editing your own projects.</p>
+        <div class="af">
+          <label>Email Address (optional)<input id="pEmail" type="email" placeholder="yourname@example.com" autocomplete="email"></label>
+          <label>Password (min 6 chars, optional)<div class="pw-wrap"><input id="pPass" type="password" minlength="6" placeholder="Choose a password" autocomplete="new-password"><button type="button" class="pw-eye" data-eye="pPass" aria-label="Show password">👁</button></div></label>
         </div>
       </details>
-      <button type="submit" class="b pr" style="margin:4px 0 0;width:100%">Join Team Workspace</button>
-      <p class="hint" style="margin:2px 0 0">Past &amp; ongoing shared projects are view-only. You can create &amp; edit your own projects.</p>
+      <button type="submit" class="b auth-cta">Unlock Team Workspace</button>
+      <div class="auth-note">Already registered before? Use <b>👤 Sign In</b> above so you keep access to all your own projects. Shared projects are view-only; you can create &amp; edit your own.</div>
     </form>`;
+    $('#pPin').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,8)};
     $('#fPin').onsubmit=async e=>{
       e.preventDefault();setAuthMsg('');
-      const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Verifying PIN…';
+      const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Verifying PIN…';
       try{
         const name=$('#pName').value.trim(),pin=$('#pPin').value.trim(),email=$('#pEmail')?.value.trim().toLowerCase()||'',password=$('#pPass')?.value||'';
+        if((email&&!password)||(!email&&password))throw new Error('Fill both Email and Password, or leave both blank for quick single-device join.');
         const res=await callGateway({action:'join_with_pin',name,pin,email:email||undefined,password:password||undefined});
+        localStorage.setItem(LAST_NAME_KEY,name);
+        if(email)localStorage.setItem(LAST_EMAIL_KEY,email);
         const loginPass=res.mode==='quick'?res.password:password;
         const {data,error}=await CL.sb.auth.signInWithPassword({email:res.email,password:loginPass});
         if(error)throw error;
         await onSignedIn(data.session);
         if(res.mode==='quick')showQuickRecoveryModal(res.email,res.password,res.displayName);
-      }catch(err){setAuthMsg(err.message);btn.disabled=false;btn.textContent='Join Team Workspace'}
+      }catch(err){setAuthMsg(err.message);btn.disabled=false;btn.textContent='Unlock Team Workspace'}
     };
   }
 }
 
-async function openAuthModal(){
+async function openAuthModal(forcedTab){
   $('#authBg').classList.remove('hide');
   setAuthMsg('');
+  if(forcedTab==='recovery'){authHasAdmin=true;authTab='recovery';renderAuthModal();return}
   try{
     const st=await callGateway({action:'status'});
     authHasAdmin=!!st.hasAdmin;
-    authTab=authHasAdmin?'signin':'setup';
+    authTab=forcedTab||(authHasAdmin?'signin':'setup');
   }catch{
-    authHasAdmin=true;authTab='signin';
+    authHasAdmin=true;authTab=forcedTab||'signin';
     setAuthMsg('Cannot reach cloud server right now. Check internet or click "Use offline".');
   }
   renderAuthModal();
@@ -925,7 +1215,18 @@ all({localOnly:true});
   }
   try{
     if(!window.supabase||!window.supabase.createClient)throw new Error('Supabase SDK not loaded');
-    CL.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+    const isRecoveryHash=/type=recovery/i.test(location.hash||'');
+    CL.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    CL.sb.auth.onAuthStateChange((event,session)=>{
+      if(event==='PASSWORD_RECOVERY'){
+        openAuthModal('recovery');
+      }
+    });
+    if(isRecoveryHash){
+      await openAuthModal('recovery');
+      CL.ready=true;
+      return;
+    }
     const {data:{session}}=await CL.sb.auth.getSession();
     if(session){await onSignedIn(session)}
     else{await openAuthModal()}
